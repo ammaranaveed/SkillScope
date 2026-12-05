@@ -1,0 +1,152 @@
+
+======================================================================
+1. SHAPE
+======================================================================
+Rows: 785,741   Columns: 17
+
+======================================================================
+2. MISSING VALUES (% of rows, per column)
+======================================================================
+salary_hour_avg          98.6
+salary_year_avg          97.2
+salary_rate              95.8
+job_type_skills          14.9
+job_skills               14.9
+job_schedule_type         1.6
+job_location              0.1
+job_title_short           0.0
+job_title                 0.0
+job_no_degree_mention     0.0
+job_posted_date           0.0
+search_location           0.0
+job_work_from_home        0.0
+job_via                   0.0
+job_country               0.0
+job_health_insurance      0.0
+company_name              0.0
+
+======================================================================
+3. TARGET CLASSES (job_title_short)
+======================================================================
+                             rows  percent
+job_title_short                           
+Data Analyst               196075     25.0
+Data Engineer              186241     23.7
+Data Scientist             172286     21.9
+Business Analyst            49063      6.2
+Software Engineer           44929      5.7
+Senior Data Engineer        44563      5.7
+Senior Data Scientist       36957      4.7
+Senior Data Analyst         29216      3.7
+Machine Learning Engineer   14080      1.8
+Cloud Engineer              12331      1.6
+
+Imbalance ratio (largest / smallest class): 15.9
+
+======================================================================
+4. DATES (job_posted_date)
+======================================================================
+Earliest: 2023-01-01 00:00:04
+Latest:   2023-12-31 23:59:58
+Unreadable dates: 0
+
+Postings per month:
+job_posted_date
+2023-01    91822
+2023-02    64578
+2023-03    64084
+2023-04    62919
+2023-05    52104
+2023-06    61572
+2023-07    63777
+2023-08    75162
+2023-09    62359
+2023-10    66611
+2023-11    64450
+2023-12    56303
+Freq: M
+
+======================================================================
+5. SKILLS (job_skills)
+======================================================================
+Rows with at least 1 skill: 668,704 (85.1%)
+Average skills per row (rows that have skills): 5.4
+Unique skills in the whole dataset: 252
+
+Top 20 skills:
+  sql                    384,849
+  python                 380,909
+  aws                    145,381
+  azure                  132,527
+  r                      130,892
+  tableau                127,213
+  excel                  127,018
+  spark                  114,609
+  power bi                98,147
+  java                    85,612
+  hadoop                  64,842
+  scala                   56,886
+  snowflake               55,015
+  databricks              53,182
+  gcp                     50,727
+  git                     50,226
+  kafka                   49,926
+  airflow                 45,254
+  oracle                  45,221
+  nosql                   45,070
+
+% of rows that have skills, per class:
+job_title_short
+Cloud Engineer               72.7
+Business Analyst             74.9
+Data Analyst                 81.3
+Software Engineer            83.8
+Data Scientist               84.6
+Senior Data Analyst          85.1
+Machine Learning Engineer    86.4
+Senior Data Scientist        86.8
+Data Engineer                90.9
+Senior Data Engineer         93.4
+
+======================================================================
+6. DUPLICATES
+======================================================================
+Fully identical rows: 101
+Same title+company+location+date: 844
+
+======================================================================
+7. LEAKAGE CHECK: does job_title contain the label?
+======================================================================
+Overall: label words appear inside job_title in 71.7% of rows
+
+Per class (% of rows whose title contains the label words):
+job_title_short
+Cloud Engineer               14.3
+Business Analyst             24.3
+Software Engineer            33.9
+Machine Learning Engineer    47.8
+Senior Data Analyst          67.5
+Data Scientist               73.6
+Senior Data Scientist        75.8
+Data Analyst                 77.3
+Senior Data Engineer         87.1
+Data Engineer                87.5
+
+======================================================================
+8. OTHER COLUMNS
+======================================================================
+Remote jobs (job_work_from_home): 8.9%
+Rows with yearly salary: 2.8%
+
+Top 10 countries:
+job_country
+United States     206292
+India              51088
+United Kingdom     40375
+France             39922
+Germany            27694
+Spain              25100
+Singapore          23696
+Sudan              21781
+Netherlands        20631
+Italy              17013
