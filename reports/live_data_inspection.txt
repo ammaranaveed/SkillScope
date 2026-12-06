@@ -1,0 +1,42 @@
+
+======================================================================
+1. OVERVIEW
+======================================================================
+Jobs in database: 897
+source
+arbeitnow    897
+Posted between: 2026-12-03 00:40:25+00:00 and 2026-12-06 10:30:56+00:00
+Remote jobs: 6.0%
+
+Top locations:
+location
+Berlin            92
+London            64
+Paris             60
+Munich            57
+(empty)           46
+Zürich            39
+Amsterdam         32
+United Kingdom    28
+
+======================================================================
+2. SKILLS
+======================================================================
+Jobs with >= 1 recognised skill: 437 (48.7%)
+Average skills (jobs that have skills): 3.6
+
+======================================================================
+3. WEAK LABELS FROM TITLES (draft rules v1)
+======================================================================
+Titles matched by a rule: 123 of 897 (13.7%)
+                           labelled  with_skills
+family                                          
+Business Analyst                  1            1
+Cloud Engineer                   14           14
+Data Analyst                      5            5
+Data Engineer                    13           13
+Data Scientist                    8            6
+Machine Learning Engineer        17           11
+Software Engineer                65           57
+
+Labelled AND with >= 1 skill (usable for the skills-only test): 107
