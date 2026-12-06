@@ -1,0 +1,46 @@
+Weak-label rules version: v2
+Rows checked (training period Jan-Sep 2023): 597,749
+
+======================================================================
+1. COVERAGE: how often does a rule fire? (% per true family)
+======================================================================
+truth
+Cloud Engineer               28.6
+Business Analyst             48.2
+Software Engineer            54.0
+Machine Learning Engineer    76.4
+Data Analyst                 84.2
+Data Scientist               89.0
+Data Engineer                92.2
+
+======================================================================
+2. PRECISION: when a rule fires, does the dataset agree?
+======================================================================
+                             rows  agree_%
+rule                                      
+Business Analyst             9374     97.9
+Cloud Engineer               5231     37.4
+Data Analyst               152387     93.5
+Data Engineer              164336     96.4
+Data Scientist             140187     97.3
+Machine Learning Engineer   11292     66.4
+Software Engineer           14047     93.3
+
+Rules fire on 496,854 of 597,749 rows (83.1%); they agree with the dataset on 94.4% of those.
+
+======================================================================
+3. MOST COMMON DISAGREEMENTS (rule says, dataset says)
+======================================================================
+rule                       truth            
+Data Analyst               Business Analyst     7398
+Data Engineer              Data Scientist       2678
+Machine Learning Engineer  Data Scientist       2669
+Cloud Engineer             Software Engineer    2316
+Data Scientist             Data Analyst         1868
+Data Engineer              Data Analyst         1585
+Data Scientist             Data Engineer        1542
+Data Analyst               Data Scientist       1106
+Data Engineer              Software Engineer    1094
+Data Analyst               Data Engineer         763
+Software Engineer          Data Engineer         760
+Machine Learning Engineer  Data Engineer         748

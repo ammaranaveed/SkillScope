@@ -42,3 +42,14 @@ def test_unrelated_titles_have_no_label():
 def test_empty_title():
     assert weak_label("") is None
     assert weak_label(None) is None
+
+
+def test_non_engineering_roles_are_excluded():
+    assert weak_label("Senior Product Manager, Data Platform - PDEGO") is None
+    assert weak_label("Technical Product Owner - Data Science") is None
+    assert weak_label("Account Manager, Cloud Services") is None
+
+
+def test_data_platform_needs_an_engineer():
+    assert weak_label("Head of Data Platform (m/f/d)") is None
+    assert weak_label("Data Platform Engineer") == "Data Engineer"
