@@ -38,6 +38,8 @@ Business Analyst vs Data Analyst), so this model is a ranked suggestion, not a v
 - `job_country` is unreliable (some US cities are labelled Sudan), so it is not used.
 - LogisticRegression's best C (3.0) was the largest value tried for `title_skills`.
 - Training data covers 2023 only.
+- Live-job skills are found by keyword matching in descriptions, which differs from how the 2023
+  dataset's skills were produced. Remotive publication dates have no timezone and are assumed UTC.
 
 ## Setup (Windows PowerShell)
     python -m venv .venv
@@ -62,5 +64,7 @@ Business Analyst vs Data Analyst), so this model is a ranked suggestion, not a v
 
 ## Data sources
 - Luke Barousse, Data Jobs dataset, Apache-2.0: https://huggingface.co/datasets/lukebarousse/data_jobs
-- Live listings: Arbeitnow public API (https://www.arbeitnow.com). Jobs are stored with their source and
-  original link; any display of listings links back to Arbeitnow. Remotive is planned.
+- Live listings: Arbeitnow public API (https://www.arbeitnow.com) and Remotive public API
+  (https://remotive.com). Jobs are stored locally with their source and original link, and any
+  display links back to the source. Remotive jobs are used only for local analysis: they are not
+  republished or submitted to third-party sites, and raw listings are not committed to GitHub.
