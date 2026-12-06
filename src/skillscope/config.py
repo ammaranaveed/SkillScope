@@ -30,3 +30,11 @@ VALIDATION_START_DATE = "2023-08-01"
 
 # One seed everywhere so results are reproducible.
 RANDOM_STATE = 42
+
+# Local SQLite database: live job listings and sync history (ignored by Git, see *.db)
+DB_PATH = DATA_DIR / "skillscope.db"
+
+# Live job APIs
+ARBEITNOW_URL = "https://www.arbeitnow.com/api/job-board-api"
+HTTP_TIMEOUT_SECONDS = 20
+HTTP_USER_AGENT = "SkillScope-student-project/0.1 (+https://github.com/ammaranaveed/SkillScope)"
