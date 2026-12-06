@@ -1,0 +1,35 @@
+{
+  "track": "title_skills",
+  "description": "Title + skills + metadata -> 10 job categories",
+  "feature_set": "full",
+  "label_mode": "classes",
+  "classifier": "LogisticRegression",
+  "params": {
+    "C": 3.0,
+    "class_weight": null
+  },
+  "cv_macro_f1": 0.8688,
+  "test_metrics": {
+    "accuracy": 0.934,
+    "macro_f1": 0.8998,
+    "weighted_f1": 0.9338
+  },
+  "majority_baseline": {
+    "accuracy": 0.2539,
+    "macro_f1": 0.0405,
+    "weighted_f1": 0.1029
+  },
+  "train_rows": 512840,
+  "test_rows": 155149,
+  "train_period": [
+    "2023-01-01",
+    "2023-09-30"
+  ],
+  "test_period": [
+    "2023-10-01",
+    "2023-12-31"
+  ],
+  "trained_at_utc": "2026-12-06T08:12:47+00:00",
+  "sklearn_version": "1.9.1",
+  "pandas_version": "3.1.2"
+}
