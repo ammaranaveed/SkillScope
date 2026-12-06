@@ -11,11 +11,19 @@ DATA_PROCESSED = DATA_DIR / "processed"
 DATA_SAMPLES = DATA_DIR / "samples"
 MODELS_DIR = PROJECT_ROOT / "models"
 REPORTS_DIR = PROJECT_ROOT / "reports"
+FIGURES_DIR = REPORTS_DIR / "figures"
 
 # Historical dataset
 HF_DATASET_ID = "lukebarousse/data_jobs"
 RAW_CSV = DATA_RAW / "data_jobs.csv"
 SAMPLE_CSV = DATA_SAMPLES / "data_jobs_sample.csv"
+
+# Cleaned dataset produced by scripts/prepare_data.py
+CLEAN_CSV = DATA_PROCESSED / "jobs_clean.csv"
+
+# Time-based split: postings from this date onwards form the held-out test set.
+# The data covers 2023, so this gives Jan-Sep for training and Oct-Dec for testing.
+TEST_START_DATE = "2023-10-01"
 
 # One seed everywhere so results are reproducible.
 RANDOM_STATE = 42
