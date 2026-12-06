@@ -19,6 +19,8 @@ data/processed/*
 *.db
 # Trained model files (big binaries; the final model is added later on purpose)
 models/*.joblib
+!models/skills_only.joblib
+!models/title_skills.joblib
 
 # Frontend
 frontend/node_modules/
