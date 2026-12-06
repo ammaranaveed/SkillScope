@@ -36,5 +36,6 @@ DB_PATH = DATA_DIR / "skillscope.db"
 
 # Live job APIs
 ARBEITNOW_URL = "https://www.arbeitnow.com/api/job-board-api"
+REMOTIVE_URL = "https://remotive.com/api/remote-jobs"
 HTTP_TIMEOUT_SECONDS = 20
 HTTP_USER_AGENT = "SkillScope-student-project/0.1 (+https://github.com/ammaranaveed/SkillScope)"
