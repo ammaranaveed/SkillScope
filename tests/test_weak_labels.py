@@ -12,7 +12,6 @@ def test_clear_titles_get_the_right_family():
         "BI Developer": "Data Analyst",
         "Business Analyst - Finance": "Business Analyst",
         "Cloud Engineer": "Cloud Engineer",
-        "DevOps Engineer": "Cloud Engineer",
         "Site Reliability Engineer": "Cloud Engineer",
         "Backend Engineer (Go)": "Software Engineer",
         "Software Developer": "Software Engineer",
@@ -23,8 +22,10 @@ def test_clear_titles_get_the_right_family():
         assert weak_label(title) == family, title
 
 
-def test_machine_learning_wins_over_data_scientist():
-    assert weak_label("Machine Learning Data Scientist") == "Machine Learning Engineer"
+def test_data_scientist_title_beats_machine_learning():
+    # The 2023 dataset labels such titles Data Scientist.
+    assert weak_label("Data Scientist-Machine Learning") == "Data Scientist"
+    assert weak_label("Machine Learning Data Scientist") == "Data Scientist"
 
 
 def test_german_titles():
@@ -53,3 +54,20 @@ def test_non_engineering_roles_are_excluded():
 def test_data_platform_needs_an_engineer():
     assert weak_label("Head of Data Platform (m/f/d)") is None
     assert weak_label("Data Platform Engineer") == "Data Engineer"
+
+
+def test_bi_analysts_follow_the_dataset_convention():
+    assert weak_label("Business Intelligence Analyst (Junior/Senior)") == "Business Analyst"
+    assert weak_label("Reporting Analyst") == "Business Analyst"
+    assert weak_label("IT Business Analyst (m/w/d) Business Intelligence") == "Business Analyst"
+    assert weak_label("BI Developer") == "Data Analyst"
+
+
+def test_data_science_engineer_is_a_data_engineer():
+    assert weak_label("Senior Data Science Engineer - Machine Learning") == "Data Engineer"
+    assert weak_label("Data Science Engineers") == "Data Engineer"
+
+
+def test_devops_is_not_labelled():
+    assert weak_label("Senior DevOps Engineer") is None
+    assert weak_label("Ingénieur devops") is None

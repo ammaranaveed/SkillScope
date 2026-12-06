@@ -1,0 +1,25 @@
+{
+  "rules_version": "v3",
+  "checked_rows": 597749,
+  "min_precision": 90.0,
+  "precision": {
+    "Business Analyst": 85.6,
+    "Cloud Engineer": 57.9,
+    "Data Analyst": 97.5,
+    "Data Engineer": 96.1,
+    "Data Scientist": 97.4,
+    "Machine Learning Engineer": 90.9,
+    "Software Engineer": 93.2
+  },
+  "reliable": [
+    "Data Analyst",
+    "Data Engineer",
+    "Data Scientist",
+    "Machine Learning Engineer",
+    "Software Engineer"
+  ],
+  "unvalidated": [
+    "Business Analyst",
+    "Cloud Engineer"
+  ]
+}

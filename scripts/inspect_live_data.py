@@ -12,7 +12,7 @@ import pandas as pd
 
 from skillscope.config import REPORTS_DIR
 from skillscope.db.database import connect
-from skillscope.ml.weak_labels import weak_label
+from skillscope.ml.weak_labels import RULES_VERSION, weak_label
 
 REPORT_PATH = REPORTS_DIR / "live_data_inspection.txt"
 _lines: list[str] = []
@@ -57,7 +57,7 @@ def main() -> int:
     out(f"Jobs with >= 1 recognised skill: {has_skills.sum():,} ({has_skills.mean() * 100:.1f}%)")
     out(f"Average skills (jobs that have skills): {df.loc[has_skills, 'n_skills'].mean():.1f}")
 
-    section("3. WEAK LABELS FROM TITLES (draft rules v1)")
+    section(f"3. WEAK LABELS FROM TITLES (rules {RULES_VERSION})")
     labelled = df[df["family"].notna()]
     usable = labelled[labelled["n_skills"] > 0]
     out(f"Titles matched by a rule: {len(labelled):,} of {len(df):,} "

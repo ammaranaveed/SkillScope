@@ -2,42 +2,42 @@
 ======================================================================
 1. OVERVIEW
 ======================================================================
-Jobs in database: 2,989
+Jobs in database: 5,767
 source
-arbeitnow    2975
+arbeitnow    5753
 remotive       14
-Posted between: 2026-11-07 01:10:55+00:00 and 2026-12-06 16:00:45+00:00
-Remote jobs: 7.4%
+Posted between: 2026-11-07 01:10:55+00:00 and 2026-12-06 18:00:45+00:00
+Remote jobs: 7.5%
 
 Top locations:
 location
-Berlin                         231
-London                         227
-Paris                          173
-Munich                         147
-Zürich                         143
-(empty)                        140
-Amsterdam                      104
-Utrecht, Utrecht, Nederland     62
+London       602
+Berlin       532
+Munich       256
+Amsterdam    253
+(empty)      214
+Paris        206
+Zürich       144
+Hamburg      135
 
 ======================================================================
 2. SKILLS
 ======================================================================
-Jobs with >= 1 recognised skill: 1,397 (46.7%)
-Average skills (jobs that have skills): 3.5
+Jobs with >= 1 recognised skill: 2,699 (46.8%)
+Average skills (jobs that have skills): 3.7
 
 ======================================================================
-3. WEAK LABELS FROM TITLES (draft rules v1)
+3. WEAK LABELS FROM TITLES (rules v3)
 ======================================================================
-Titles matched by a rule: 397 of 2,989 (13.3%)
+Titles matched by a rule: 820 of 5,767 (14.2%)
                            labelled  with_skills
 family                                          
-Business Analyst                 17            7
-Cloud Engineer                   51           48
-Data Analyst                     15           15
-Data Engineer                    29           29
-Data Scientist                   26           22
-Machine Learning Engineer        66           57
-Software Engineer               193          180
+Business Analyst                 24           14
+Cloud Engineer                   81           80
+Data Analyst                     22           22
+Data Engineer                    85           84
+Data Scientist                   45           39
+Machine Learning Engineer       131          114
+Software Engineer               432          405
 
-Labelled AND with >= 1 skill (usable for the skills-only test): 358
+Labelled AND with >= 1 skill (usable for the skills-only test): 758

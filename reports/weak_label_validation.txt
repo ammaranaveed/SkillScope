@@ -1,46 +1,104 @@
-Weak-label rules version: v2
+Weak-label rules version: v3
 Rows checked (training period Jan-Sep 2023): 597,749
 
 ======================================================================
 1. COVERAGE: how often does a rule fire? (% per true family)
 ======================================================================
 truth
-Cloud Engineer               28.6
+Cloud Engineer               26.0
 Business Analyst             48.2
-Software Engineer            54.0
-Machine Learning Engineer    76.4
+Software Engineer            48.9
+Machine Learning Engineer    76.3
 Data Analyst                 84.2
-Data Scientist               89.0
-Data Engineer                92.2
+Data Scientist               88.8
+Data Engineer                91.9
 
 ======================================================================
 2. PRECISION: when a rule fires, does the dataset agree?
 ======================================================================
                              rows  agree_%
 rule                                      
-Business Analyst             9374     97.9
-Cloud Engineer               5231     37.4
-Data Analyst               152387     93.5
-Data Engineer              164336     96.4
-Data Scientist             140187     97.3
-Machine Learning Engineer   11292     66.4
-Software Engineer           14047     93.3
+Business Analyst            17943     85.6
+Cloud Engineer               2991     57.9
+Data Analyst               143930     97.5
+Data Engineer              166016     96.1
+Data Scientist             141892     97.4
+Machine Learning Engineer    7449     90.9
+Software Engineer           14103     93.2
 
-Rules fire on 496,854 of 597,749 rows (83.1%); they agree with the dataset on 94.4% of those.
+Rules fire on 494,324 of 597,749 rows (82.7%); they agree with the dataset on 96.1% of those.
 
 ======================================================================
 3. MOST COMMON DISAGREEMENTS (rule says, dataset says)
 ======================================================================
-rule                       truth            
-Data Analyst               Business Analyst     7398
-Data Engineer              Data Scientist       2678
-Machine Learning Engineer  Data Scientist       2669
-Cloud Engineer             Software Engineer    2316
-Data Scientist             Data Analyst         1868
-Data Engineer              Data Analyst         1585
-Data Scientist             Data Engineer        1542
-Data Analyst               Data Scientist       1106
-Data Engineer              Software Engineer    1094
-Data Analyst               Data Engineer         763
-Software Engineer          Data Engineer         760
-Machine Learning Engineer  Data Engineer         748
+rule               truth                    
+Data Engineer      Data Scientist               3024
+Business Analyst   Data Analyst                 2530
+Data Scientist     Data Analyst                 1875
+Data Engineer      Data Analyst                 1592
+Data Analyst       Business Analyst             1210
+                   Data Scientist               1102
+Data Engineer      Software Engineer            1101
+Data Scientist     Data Engineer                 812
+Software Engineer  Data Engineer                 764
+Data Analyst       Data Engineer                 763
+Data Scientist     Machine Learning Engineer     626
+Cloud Engineer     Software Engineer             624
+
+======================================================================
+4. TITLES BEHIND THE 6 BIGGEST DISAGREEMENTS (lower-cased)
+======================================================================
+
+rule=Data Engineer | dataset=Data Scientist (3,024 rows). Most common titles:
+     692  analytics engineer
+     267  senior analytics engineer
+      87  data engineer specialist
+      73  big data
+      53  lead analytics engineer
+      49  senior big data developer
+
+rule=Business Analyst | dataset=Data Analyst (2,530 rows). Most common titles:
+     229  data reporting analyst
+      98  data and reporting analyst
+      65  senior reporting analyst
+      64  data & reporting analyst
+      39  business analyst/data analyst
+      28  entry level business analyst/data analyst
+
+rule=Data Scientist | dataset=Data Analyst (1,875 rows). Most common titles:
+     314  data science analyst
+      75  senior data science analyst
+      56  data scientist analyst
+      36  data scientist associate
+      35  data science associate
+      33  data scientist/data analyst
+
+rule=Data Engineer | dataset=Data Analyst (1,592 rows). Most common titles:
+     133  big data analyst
+      30  data engineer/data analyst
+      20  analytics engineering manager
+      18  analytics engineer ii
+      14  analista big data
+      12  big data administrator
+
+rule=Data Analyst | dataset=Business Analyst (1,210 rows). Most common titles:
+      70  business intelligence
+      52  business intelligence specialist
+      43  senior business intelligence engineer
+      31  analyst, business intelligence
+      31  business intelligence (bi) analyst
+      19  business intelligence system analyst
+
+rule=Data Analyst | dataset=Data Scientist (1,102 rows). Most common titles:
+     135  data analytics specialist
+      68  business intelligence developer
+      67  data analyst/scientist
+      59  data analyst specialist
+      42  data analytics developer
+      27  senior data analytics developer
+
+======================================================================
+5. RELIABILITY (precision >= 90%)
+======================================================================
+Reliable:    Data Analyst, Data Engineer, Data Scientist, Machine Learning Engineer, Software Engineer
+Unvalidated: Business Analyst, Cloud Engineer
