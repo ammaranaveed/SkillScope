@@ -1,0 +1,18 @@
+Track: skills_only (Skills + metadata, NO title -> 7 role families)
+Model: LinearSVC {'C': 0.1, 'class_weight': 'balanced'}
+Test metrics: {'accuracy': 0.56, 'macro_f1': 0.3991, 'weighted_f1': 0.5618}
+Majority baseline: {'accuracy': 0.3138, 'macro_f1': 0.0682, 'weighted_f1': 0.1499}
+
+                           precision    recall  f1-score   support
+
+         Business Analyst       0.21      0.10      0.14      9909
+           Cloud Engineer       0.12      0.39      0.18      2511
+             Data Analyst       0.57      0.63      0.60     40497
+            Data Engineer       0.70      0.70      0.70     48688
+           Data Scientist       0.63      0.51      0.56     40244
+Machine Learning Engineer       0.21      0.27      0.24      3332
+        Software Engineer       0.35      0.41      0.38      9968
+
+                 accuracy                           0.56    155149
+                macro avg       0.40      0.43      0.40    155149
+             weighted avg       0.57      0.56      0.56    155149

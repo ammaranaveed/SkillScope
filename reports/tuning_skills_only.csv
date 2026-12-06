@@ -1,0 +1,15 @@
+rank,model,C,class_weight,cv_macro_f1,cv_std,fit_seconds
+1,LinearSVC,0.1,balanced,0.3921,0.0046,7.9748
+2,LinearSVC,0.3,balanced,0.3916,0.0049,9.3025
+3,LinearSVC,0.03,balanced,0.3916,0.004,5.2949
+4,LinearSVC,1.0,balanced,0.3914,0.0044,11.1707
+5,LogisticRegression,0.3,balanced,0.3574,0.0047,4.7345
+6,LogisticRegression,1.0,balanced,0.3566,0.0053,6.7742
+7,LogisticRegression,3.0,balanced,0.3551,0.0063,6.3913
+8,LogisticRegression,3.0,,0.3449,0.0047,7.5149
+9,LogisticRegression,1.0,,0.3426,0.0038,7.5547
+10,LogisticRegression,0.3,,0.3355,0.0038,4.7735
+11,LinearSVC,1.0,,0.3235,0.0035,9.5758
+12,LinearSVC,0.3,,0.3222,0.0029,9.363
+13,LinearSVC,0.1,,0.3206,0.0029,7.648
+14,LinearSVC,0.03,,0.3158,0.0038,3.6608

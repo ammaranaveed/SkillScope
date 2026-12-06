@@ -1,0 +1,21 @@
+Track: title_skills (Title + skills + metadata -> 10 job categories)
+Model: LogisticRegression {'C': 3.0, 'class_weight': None}
+Test metrics: {'accuracy': 0.934, 'macro_f1': 0.8998, 'weighted_f1': 0.9338}
+Majority baseline: {'accuracy': 0.2539, 'macro_f1': 0.0405, 'weighted_f1': 0.1029}
+
+                           precision    recall  f1-score   support
+
+         Business Analyst       0.89      0.92      0.90      9909
+           Cloud Engineer       0.81      0.73      0.77      2511
+             Data Analyst       0.94      0.95      0.95     35386
+            Data Engineer       0.96      0.96      0.96     39398
+           Data Scientist       0.94      0.94      0.94     33427
+Machine Learning Engineer       0.91      0.89      0.90      3332
+      Senior Data Analyst       0.88      0.83      0.86      5111
+     Senior Data Engineer       0.94      0.92      0.93      9290
+    Senior Data Scientist       0.89      0.87      0.88      6817
+        Software Engineer       0.90      0.92      0.91      9968
+
+                 accuracy                           0.93    155149
+                macro avg       0.91      0.89      0.90    155149
+             weighted avg       0.93      0.93      0.93    155149

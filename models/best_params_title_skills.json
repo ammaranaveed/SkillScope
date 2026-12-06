@@ -1,0 +1,14 @@
+{
+  "track": "title_skills",
+  "feature_set": "full",
+  "label_mode": "classes",
+  "model": "LogisticRegression",
+  "params": {
+    "C": 3.0,
+    "class_weight": null
+  },
+  "cv_macro_f1": 0.8688,
+  "cv": "TimeSeriesSplit(n_splits=4)",
+  "search_rows": 100000,
+  "n_candidates": 14
+}
