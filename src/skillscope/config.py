@@ -24,6 +24,9 @@ CLEAN_CSV = DATA_PROCESSED / "jobs_clean.csv"
 # Time-based split: postings from this date onwards form the held-out test set.
 # The data covers 2023, so this gives Jan-Sep for training and Oct-Dec for testing.
 TEST_START_DATE = "2023-10-01"
+# Inside the training period, postings from this date onwards are used as a
+# validation set for experiments. The test set (Oct-Dec) is never touched until the end.
+VALIDATION_START_DATE = "2023-08-01"
 
 # One seed everywhere so results are reproducible.
 RANDOM_STATE = 42
