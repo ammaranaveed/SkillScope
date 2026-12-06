@@ -1,0 +1,9 @@
+labels,features,fit_seconds,accuracy,macro_f1,weighted_f1
+10 classes,majority class,0.0,0.238,0.038,0.092
+10 classes,skills,36.4,0.437,0.273,0.422
+10 classes,title,19.8,0.92,0.876,0.92
+10 classes,both,26.8,0.919,0.876,0.92
+7 families,majority class,0.0,0.3,0.066,0.138
+7 families,skills,21.7,0.562,0.394,0.564
+7 families,title,10.9,0.938,0.882,0.939
+7 families,both,16.6,0.938,0.883,0.938
