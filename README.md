@@ -62,4 +62,5 @@ Business Analyst vs Data Analyst), so this model is a ranked suggestion, not a v
 
 ## Data sources
 - Luke Barousse, Data Jobs dataset, Apache-2.0: https://huggingface.co/datasets/lukebarousse/data_jobs
-- Arbeitnow and Remotive public APIs (planned; attribution and usage terms apply).
+- Live listings: Arbeitnow public API (https://www.arbeitnow.com). Jobs are stored with their source and
+  original link; any display of listings links back to Arbeitnow. Remotive is planned.
