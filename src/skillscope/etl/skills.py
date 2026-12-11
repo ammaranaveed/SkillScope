@@ -1,9 +1,30 @@
-"""Helpers for the 'job_skills' column."""
+"""Helpers for the 'job_skills' column and for skill-name normalisation."""
 
 from __future__ import annotations
 
 import ast
 from typing import Any
+
+# Different spellings of the same skill. Key = the rarer spelling, value = the spelling the
+# models learned from most. Used on live data, on typed input and in drift reports.
+SKILL_ALIASES = {"powerbi": "power bi"}
+
+
+def canonical_skill(skill: str) -> str:
+    """Map an alias spelling to its main spelling ('powerbi' -> 'power bi')."""
+    return SKILL_ALIASES.get(skill, skill)
+
+
+def canonicalize_skill_text(text: str, separator: str = "|") -> str:
+    """Apply canonical_skill to 'a|b|c' text and drop duplicates, keeping the order."""
+    seen: set[str] = set()
+    result: list[str] = []
+    for skill in text.split(separator) if text else []:
+        skill = canonical_skill(skill.strip())
+        if skill and skill not in seen:
+            seen.add(skill)
+            result.append(skill)
+    return separator.join(result)
 
 
 def parse_skill_list(value: Any) -> list[str]:

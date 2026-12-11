@@ -5,6 +5,8 @@ from __future__ import annotations
 import re
 from typing import Iterable
 
+from skillscope.etl.skills import SKILL_ALIASES
+
 # Skills that are also everyday words or single letters. Searching for them in free
 # text would create many false matches, so they are skipped (a documented limitation).
 EXCLUDED_SKILLS = {"c", "go", "word", "flow", "sheets", "apl", "shell", "spring", "express"}
@@ -32,8 +34,15 @@ class SkillExtractor:
 
     def __init__(self, vocabulary: Iterable[str]) -> None:
         vocab = {skill.strip().lower() for skill in vocabulary if skill and skill.strip()}
+        # An alias spelling ("powerbi") is searched for and reported as its main spelling
+        # ("power bi"), as long as the main spelling is part of the vocabulary.
+        self._aliases = {a: main for a, main in SKILL_ALIASES.items() if main in vocab}
+        searchable = vocab | set(self._aliases)
+
         # Longest first, so "sql server" wins over "sql".
-        plain = sorted(vocab - EXCLUDED_SKILLS - CAPITALIZED_ONLY - {"r"}, key=len, reverse=True)
+        plain = sorted(
+            searchable - EXCLUDED_SKILLS - CAPITALIZED_ONLY - {"r"}, key=len, reverse=True
+        )
         capitalized = sorted(vocab & CAPITALIZED_ONLY, key=len, reverse=True)
 
         self._plain = _compile(plain, re.IGNORECASE)
@@ -61,6 +70,7 @@ class SkillExtractor:
         seen: set[str] = set()
         skills: list[str] = []
         for _, skill in found:
+            skill = self._aliases.get(skill, skill)
             if skill not in seen:
                 seen.add(skill)
                 skills.append(skill)

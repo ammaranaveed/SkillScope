@@ -16,6 +16,7 @@ from sklearn.pipeline import Pipeline
 
 from skillscope.config import MODELS_DIR
 from skillscope.etl.clean import SKILL_SEPARATOR
+from skillscope.etl.skills import canonical_skill
 from skillscope.ml.tracks import TRACKS
 
 
@@ -28,7 +29,8 @@ def normalize_skills(skills: str | Iterable[str] | None) -> str:
     """Clean user-typed skills into the training format 'python|sql|power bi'.
 
     Accepts a list, or text separated by commas, semicolons, '|' or new lines.
-    Lowercases, trims spaces and removes duplicates (keeping the order).
+    Lowercases, trims spaces, maps alias spellings ('powerbi' -> 'power bi') and
+    removes duplicates (keeping the order).
     """
     if skills is None:
         return ""
@@ -37,7 +39,7 @@ def normalize_skills(skills: str | Iterable[str] | None) -> str:
     seen: set[str] = set()
     cleaned: list[str] = []
     for part in parts:
-        skill = str(part).strip().lower()
+        skill = canonical_skill(str(part).strip().lower())
         if skill and skill not in seen:
             seen.add(skill)
             cleaned.append(skill)
