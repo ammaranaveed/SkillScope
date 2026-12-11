@@ -1,0 +1,18 @@
+Test rows: 155,149
+Test rows whose title also appears in training:                68.1%
+Test rows whose (title, company, skills) also appear in training: 14.1%
+
+       model                                subset    rows accuracy macro_f1
+title_skills                         all test rows 155,149    0.934    0.900
+title_skills                title seen in training 105,658    0.972    0.959
+title_skills            title NOT seen in training  49,491    0.852    0.789
+title_skills no repeat of (title, company, skills) 133,221    0.928    0.892
+title_skills            no repeat AND title unseen  49,491    0.852    0.789
+ skills_only                         all test rows 155,149    0.560    0.399
+ skills_only                title seen in training 105,658    0.581    0.407
+ skills_only            title NOT seen in training  49,491    0.516    0.379
+ skills_only no repeat of (title, company, skills) 133,221    0.556    0.400
+ skills_only            no repeat AND title unseen  49,491    0.516    0.379
+
+Reading it: a big drop for 'title NOT seen' means the title_skills model leans on
+titles it has memorised. The skills_only model should barely change.
