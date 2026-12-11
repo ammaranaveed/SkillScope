@@ -8,8 +8,20 @@
     "Software Engineer"
   ],
   "min_class_n": 30,
-  "live_jobs": 5767,
-  "live_jobs_with_skills": 2699,
+  "not_comparable_skills": [
+    "apl",
+    "c",
+    "express",
+    "flow",
+    "go",
+    "r",
+    "sheets",
+    "shell",
+    "spring",
+    "word"
+  ],
+  "live_jobs": 6860,
+  "live_jobs_with_skills": 3257,
   "settings": {
     "A": {
       "description": "2023 test (Oct-Dec), dataset labels",
@@ -220,101 +232,101 @@
     "C": {
       "description": "LIVE 2026, rule labels",
       "deployed": {
-        "n": 664,
-        "accuracy": 0.6927710843373494,
+        "n": 801,
+        "accuracy": 0.6903870162297129,
         "accuracy_ci": [
-          0.6581325301204819,
-          0.7243975903614458
+          0.6554307116104869,
+          0.7228464419475655
         ],
-        "macro_f1": 0.5761746309064051,
+        "macro_f1": 0.5753871128334607,
         "macro_f1_ci": [
-          0.526741573804132,
-          0.621967953566022
+          0.5296257272278232,
+          0.6190640309367762
         ],
         "per_class": {
           "Data Analyst": {
-            "support": 22,
-            "precision": 0.375,
-            "recall": 0.6818181818181818,
-            "f1": 0.4838709677419355,
+            "support": 28,
+            "precision": 0.39215686274509803,
+            "recall": 0.7142857142857143,
+            "f1": 0.5063291139240507,
             "reliable_n": false
           },
           "Data Engineer": {
-            "support": 84,
-            "precision": 0.592,
-            "recall": 0.8809523809523809,
-            "f1": 0.7081339712918661,
+            "support": 101,
+            "precision": 0.5657894736842105,
+            "recall": 0.8514851485148515,
+            "f1": 0.6798418972332015,
             "reliable_n": true
           },
           "Data Scientist": {
-            "support": 39,
-            "precision": 0.2857142857142857,
-            "recall": 0.41025641025641024,
-            "f1": 0.3368421052631579,
+            "support": 50,
+            "precision": 0.2878787878787879,
+            "recall": 0.38,
+            "f1": 0.3275862068965517,
             "reliable_n": true
           },
           "Machine Learning Engineer": {
-            "support": 114,
-            "precision": 0.676056338028169,
-            "recall": 0.42105263157894735,
-            "f1": 0.518918918918919,
+            "support": 142,
+            "precision": 0.6853932584269663,
+            "recall": 0.4295774647887324,
+            "f1": 0.5281385281385281,
             "reliable_n": true
           },
           "Software Engineer": {
-            "support": 405,
-            "precision": 0.9246987951807228,
-            "recall": 0.7580246913580246,
-            "f1": 0.8331071913161465,
+            "support": 480,
+            "precision": 0.9197994987468672,
+            "recall": 0.7645833333333333,
+            "f1": 0.8350398179749715,
             "reliable_n": true
           }
         }
       },
       "text-only twin": {
-        "n": 664,
-        "accuracy": 0.6867469879518072,
+        "n": 801,
+        "accuracy": 0.6903870162297129,
         "accuracy_ci": [
-          0.6506024096385542,
-          0.7198795180722891
+          0.6553995006242198,
+          0.7215980024968789
         ],
-        "macro_f1": 0.5482731902314892,
+        "macro_f1": 0.5641668389565974,
         "macro_f1_ci": [
-          0.4974254757963452,
-          0.5956587496536437
+          0.5127184149381281,
+          0.6096730537906027
         ],
         "per_class": {
           "Data Analyst": {
-            "support": 22,
-            "precision": 0.3548387096774194,
-            "recall": 0.5,
-            "f1": 0.41509433962264153,
+            "support": 28,
+            "precision": 0.4166666666666667,
+            "recall": 0.5357142857142857,
+            "f1": 0.46875,
             "reliable_n": false
           },
           "Data Engineer": {
-            "support": 84,
-            "precision": 0.591304347826087,
-            "recall": 0.8095238095238095,
-            "f1": 0.6834170854271356,
+            "support": 101,
+            "precision": 0.5625,
+            "recall": 0.801980198019802,
+            "f1": 0.6612244897959184,
             "reliable_n": true
           },
           "Data Scientist": {
-            "support": 39,
-            "precision": 0.2638888888888889,
-            "recall": 0.48717948717948717,
-            "f1": 0.34234234234234234,
+            "support": 50,
+            "precision": 0.29411764705882354,
+            "recall": 0.5,
+            "f1": 0.37037037037037035,
             "reliable_n": true
           },
           "Machine Learning Engineer": {
-            "support": 114,
-            "precision": 0.6964285714285714,
-            "recall": 0.34210526315789475,
-            "f1": 0.4588235294117647,
+            "support": 142,
+            "precision": 0.7083333333333334,
+            "recall": 0.3591549295774648,
+            "f1": 0.4766355140186916,
             "reliable_n": true
           },
           "Software Engineer": {
-            "support": 405,
-            "precision": 0.9036827195467422,
-            "recall": 0.7876543209876543,
-            "f1": 0.841688654353562,
+            "support": 480,
+            "precision": 0.900709219858156,
+            "recall": 0.79375,
+            "f1": 0.8438538205980066,
             "reliable_n": true
           }
         }
@@ -324,159 +336,152 @@
   "data_drift": {
     "Data Engineer": {
       "n_ref": 154709,
-      "n_live": 84,
-      "mean_psi": 0.1759,
+      "n_live": 101,
+      "mean_psi": 0.1429,
       "up": [
-        {
-          "skill": "databricks",
-          "ref_share": 0.1686,
-          "cur_share": 0.5119,
-          "change": 0.3433,
-          "psi": 0.564
-        },
         {
           "skill": "snowflake",
           "ref_share": 0.1745,
-          "cur_share": 0.4881,
-          "change": 0.3136,
-          "psi": 0.4726
+          "cur_share": 0.505,
+          "change": 0.3305,
+          "psi": 0.5203
+        },
+        {
+          "skill": "databricks",
+          "ref_share": 0.1686,
+          "cur_share": 0.495,
+          "change": 0.3264,
+          "psi": 0.5143
         },
         {
           "skill": "terraform",
           "ref_share": 0.0654,
-          "cur_share": 0.2976,
-          "change": 0.2322,
-          "psi": 0.4182
-        },
-        {
-          "skill": "airflow",
-          "ref_share": 0.1696,
-          "cur_share": 0.381,
-          "change": 0.2113,
-          "psi": 0.233
+          "cur_share": 0.297,
+          "change": 0.2316,
+          "psi": 0.4165
         },
         {
           "skill": "bigquery",
           "ref_share": 0.07,
-          "cur_share": 0.2738,
-          "change": 0.2038,
-          "psi": 0.3285
+          "cur_share": 0.2871,
+          "change": 0.2171,
+          "psi": 0.3643
+        },
+        {
+          "skill": "airflow",
+          "ref_share": 0.1696,
+          "cur_share": 0.3762,
+          "change": 0.2066,
+          "psi": 0.2237
         },
         {
           "skill": "python",
           "ref_share": 0.6641,
-          "cur_share": 0.8214,
-          "change": 0.1574,
-          "psi": 0.1329
+          "cur_share": 0.8218,
+          "change": 0.1577,
+          "psi": 0.1336
         }
       ],
       "down": [
         {
           "skill": "hadoop",
           "ref_share": 0.1856,
-          "cur_share": 0.0238,
-          "change": -0.1618,
-          "psi": 0.3615
+          "cur_share": 0.0198,
+          "change": -0.1658,
+          "psi": 0.4017
         },
         {
           "skill": "spark",
           "ref_share": 0.3468,
-          "cur_share": 0.2381,
-          "change": -0.1087,
-          "psi": 0.0576
-        },
-        {
-          "skill": "scala",
-          "ref_share": 0.1869,
-          "cur_share": 0.0833,
-          "change": -0.1036,
-          "psi": 0.0961
+          "cur_share": 0.2277,
+          "change": -0.1191,
+          "psi": 0.07
         },
         {
           "skill": "java",
           "ref_share": 0.2242,
-          "cur_share": 0.131,
-          "change": -0.0932,
-          "psi": 0.0607
+          "cur_share": 0.1089,
+          "change": -0.1153,
+          "psi": 0.0992
         },
         {
-          "skill": "sql server",
-          "ref_share": 0.102,
-          "cur_share": 0.0119,
-          "change": -0.0901,
-          "psi": 0.2023
+          "skill": "scala",
+          "ref_share": 0.1869,
+          "cur_share": 0.0792,
+          "change": -0.1077,
+          "psi": 0.1059
         },
         {
           "skill": "oracle",
           "ref_share": 0.0965,
-          "cur_share": 0.0119,
-          "change": -0.0846,
-          "psi": 0.1846
+          "cur_share": 0.0099,
+          "change": -0.0866,
+          "psi": 0.2052
+        },
+        {
+          "skill": "nosql",
+          "ref_share": 0.1422,
+          "cur_share": 0.0594,
+          "change": -0.0828,
+          "psi": 0.0799
         }
       ]
     },
     "Data Scientist": {
       "n_ref": 123320,
-      "n_live": 39,
-      "mean_psi": 0.1726,
+      "n_live": 50,
+      "mean_psi": 0.1464,
       "up": [
         {
-          "skill": "pytorch",
-          "ref_share": 0.119,
-          "cur_share": 0.2564,
-          "change": 0.1374,
-          "psi": 0.1288
-        },
-        {
-          "skill": "airflow",
-          "ref_share": 0.0277,
-          "cur_share": 0.1538,
-          "change": 0.1261,
-          "psi": 0.2335
+          "skill": "gcp",
+          "ref_share": 0.0663,
+          "cur_share": 0.22,
+          "change": 0.1537,
+          "psi": 0.2118
         },
         {
           "skill": "pandas",
           "ref_share": 0.1141,
-          "cur_share": 0.2308,
-          "change": 0.1166,
-          "psi": 0.0986
+          "cur_share": 0.26,
+          "change": 0.1459,
+          "psi": 0.1463
         },
         {
-          "skill": "powerbi",
-          "ref_share": 0.0002,
-          "cur_share": 0.1026,
-          "change": 0.1024,
-          "psi": 0.6768
+          "skill": "airflow",
+          "ref_share": 0.0277,
+          "cur_share": 0.14,
+          "change": 0.1123,
+          "psi": 0.1955
         },
         {
-          "skill": "snowflake",
-          "ref_share": 0.0388,
-          "cur_share": 0.1282,
-          "change": 0.0894,
-          "psi": 0.1156
+          "skill": "pytorch",
+          "ref_share": 0.119,
+          "cur_share": 0.22,
+          "change": 0.101,
+          "psi": 0.0744
         },
         {
-          "skill": "git",
-          "ref_share": 0.0924,
-          "cur_share": 0.1795,
-          "change": 0.0871,
-          "psi": 0.0666
+          "skill": "bigquery",
+          "ref_share": 0.022,
+          "cur_share": 0.12,
+          "change": 0.098,
+          "psi": 0.1768
+        },
+        {
+          "skill": "github",
+          "ref_share": 0.0333,
+          "cur_share": 0.12,
+          "change": 0.0867,
+          "psi": 0.1191
         }
       ],
       "down": [
         {
-          "skill": "r",
-          "ref_share": 0.4474,
-          "cur_share": 0.2308,
-          "change": -0.2167,
-          "psi": 0.2151
-        },
-        {
           "skill": "spark",
           "ref_share": 0.1898,
-          "cur_share": 0.0256,
-          "change": -0.1641,
-          "psi": 0.3587
+          "cur_share": 0.02,
+          "change": -0.1698,
+          "psi": 0.4142
         },
         {
           "skill": "java",
@@ -486,11 +491,11 @@
           "psi": 0.8443
         },
         {
-          "skill": "power bi",
-          "ref_share": 0.0986,
-          "cur_share": 0.0,
-          "change": -0.0986,
-          "psi": 0.6889
+          "skill": "tableau",
+          "ref_share": 0.2043,
+          "cur_share": 0.1,
+          "change": -0.1043,
+          "psi": 0.0874
         },
         {
           "skill": "scala",
@@ -500,90 +505,90 @@
           "psi": 0.551
         },
         {
-          "skill": "tableau",
-          "ref_share": 0.2043,
-          "cur_share": 0.1282,
-          "change": -0.0761,
-          "psi": 0.0424
+          "skill": "hadoop",
+          "ref_share": 0.116,
+          "cur_share": 0.04,
+          "change": -0.076,
+          "psi": 0.0872
+        },
+        {
+          "skill": "excel",
+          "ref_share": 0.0996,
+          "cur_share": 0.04,
+          "change": -0.0596,
+          "psi": 0.0582
         }
       ]
     },
     "Machine Learning Engineer": {
       "n_ref": 6883,
-      "n_live": 114,
-      "mean_psi": 0.1953,
+      "n_live": 142,
+      "mean_psi": 0.1573,
       "up": [
         {
           "skill": "typescript",
           "ref_share": 0.0084,
-          "cur_share": 0.1842,
-          "change": 0.1758,
-          "psi": 0.5765
+          "cur_share": 0.1901,
+          "change": 0.1817,
+          "psi": 0.6031
         },
         {
           "skill": "github",
           "ref_share": 0.0575,
-          "cur_share": 0.1316,
-          "change": 0.074,
-          "psi": 0.0673
-        },
-        {
-          "skill": "node",
-          "ref_share": 0.0022,
-          "cur_share": 0.0614,
-          "change": 0.0592,
-          "psi": 0.2013
-        },
-        {
-          "skill": "gitlab",
-          "ref_share": 0.0225,
-          "cur_share": 0.0789,
-          "change": 0.0564,
-          "psi": 0.0741
+          "cur_share": 0.1197,
+          "change": 0.0622,
+          "psi": 0.0498
         },
         {
           "skill": "fastapi",
           "ref_share": 0.0234,
-          "cur_share": 0.0614,
-          "change": 0.038,
-          "psi": 0.0382
+          "cur_share": 0.0845,
+          "change": 0.0611,
+          "psi": 0.0825
         },
         {
-          "skill": "python",
-          "ref_share": 0.8583,
-          "cur_share": 0.8947,
-          "change": 0.0364,
-          "psi": 0.0123
+          "skill": "node",
+          "ref_share": 0.0022,
+          "cur_share": 0.0563,
+          "change": 0.0542,
+          "psi": 0.1792
+        },
+        {
+          "skill": "gitlab",
+          "ref_share": 0.0225,
+          "cur_share": 0.0634,
+          "change": 0.0409,
+          "psi": 0.044
+        },
+        {
+          "skill": "javascript",
+          "ref_share": 0.0339,
+          "cur_share": 0.0704,
+          "change": 0.0366,
+          "psi": 0.0282
         }
       ],
       "down": [
         {
           "skill": "tensorflow",
           "ref_share": 0.4011,
-          "cur_share": 0.1228,
-          "change": -0.2783,
-          "psi": 0.4357
+          "cur_share": 0.1268,
+          "change": -0.2744,
+          "psi": 0.4196
         },
         {
           "skill": "spark",
           "ref_share": 0.2679,
-          "cur_share": 0.0789,
-          "change": -0.189,
-          "psi": 0.2743
+          "cur_share": 0.0704,
+          "change": -0.1975,
+          "psi": 0.311
         },
         {
           "skill": "java",
           "ref_share": 0.2053,
-          "cur_share": 0.0175,
-          "change": -0.1877,
-          "psi": 0.5016
-        },
-        {
-          "skill": "sql",
-          "ref_share": 0.2797,
-          "cur_share": 0.1228,
-          "change": -0.1569,
-          "psi": 0.16
+          "cur_share": 0.0282,
+          "change": -0.1771,
+          "psi": 0.3874
         },
         {
           "skill": "keras",
@@ -593,104 +598,111 @@
           "psi": 1.045
         },
         {
-          "skill": "r",
-          "ref_share": 0.13,
-          "cur_share": 0.0088,
-          "change": -0.1213,
-          "psi": 0.3428
+          "skill": "sql",
+          "ref_share": 0.2797,
+          "cur_share": 0.1408,
+          "change": -0.1388,
+          "psi": 0.1197
+        },
+        {
+          "skill": "hadoop",
+          "ref_share": 0.1094,
+          "cur_share": 0.0,
+          "change": -0.1094,
+          "psi": 0.7775
         }
       ]
     },
     "Software Engineer": {
       "n_ref": 12938,
-      "n_live": 405,
-      "mean_psi": 0.0941,
+      "n_live": 480,
+      "mean_psi": 0.0444,
       "up": [
         {
           "skill": "typescript",
           "ref_share": 0.1266,
-          "cur_share": 0.321,
-          "change": 0.1944,
-          "psi": 0.2298
-        },
-        {
-          "skill": "react",
-          "ref_share": 0.1631,
-          "cur_share": 0.2889,
-          "change": 0.1258,
-          "psi": 0.0924
-        },
-        {
-          "skill": "postgresql",
-          "ref_share": 0.0875,
-          "cur_share": 0.2049,
-          "change": 0.1174,
-          "psi": 0.1161
-        },
-        {
-          "skill": "rust",
-          "ref_share": 0.0212,
-          "cur_share": 0.121,
-          "change": 0.0998,
-          "psi": 0.1847
+          "cur_share": 0.3271,
+          "change": 0.2005,
+          "psi": 0.2426
         },
         {
           "skill": "github",
           "ref_share": 0.0707,
-          "cur_share": 0.1654,
-          "change": 0.0947,
-          "psi": 0.0907
+          "cur_share": 0.1875,
+          "change": 0.1168,
+          "psi": 0.1295
         },
         {
-          "skill": "kubernetes",
-          "ref_share": 0.2371,
-          "cur_share": 0.2914,
-          "change": 0.0542,
-          "psi": 0.0152
+          "skill": "rust",
+          "ref_share": 0.0212,
+          "cur_share": 0.1333,
+          "change": 0.1122,
+          "psi": 0.22
+        },
+        {
+          "skill": "react",
+          "ref_share": 0.1631,
+          "cur_share": 0.2729,
+          "change": 0.1098,
+          "psi": 0.072
+        },
+        {
+          "skill": "postgresql",
+          "ref_share": 0.0875,
+          "cur_share": 0.1812,
+          "change": 0.0938,
+          "psi": 0.0784
+        },
+        {
+          "skill": "c++",
+          "ref_share": 0.1155,
+          "cur_share": 0.1958,
+          "change": 0.0804,
+          "psi": 0.0501
         }
       ],
       "down": [
         {
           "skill": "sql",
           "ref_share": 0.3215,
-          "cur_share": 0.1457,
-          "change": -0.1759,
-          "psi": 0.1798
+          "cur_share": 0.1375,
+          "change": -0.184,
+          "psi": 0.2005
         },
         {
           "skill": "java",
           "ref_share": 0.3854,
-          "cur_share": 0.2296,
-          "change": -0.1557,
-          "psi": 0.1158
-        },
-        {
-          "skill": "go",
-          "ref_share": 0.142,
-          "cur_share": 0.0,
-          "change": -0.142,
-          "psi": 1.0516
+          "cur_share": 0.2458,
+          "change": -0.1395,
+          "psi": 0.0913
         },
         {
           "skill": "spark",
           "ref_share": 0.1371,
-          "cur_share": 0.0272,
-          "change": -0.11,
-          "psi": 0.1912
-        },
-        {
-          "skill": "spring",
-          "ref_share": 0.0851,
-          "cur_share": 0.0,
-          "change": -0.0851,
-          "psi": 0.581
+          "cur_share": 0.0396,
+          "change": -0.0975,
+          "psi": 0.1316
         },
         {
           "skill": "hadoop",
           "ref_share": 0.0634,
-          "cur_share": 0.0,
-          "change": -0.0634,
-          "psi": 0.4124
+          "cur_share": 0.0021,
+          "change": -0.0613,
+          "psi": 0.2132
+        },
+        {
+          "skill": "aws",
+          "ref_share": 0.3654,
+          "cur_share": 0.3062,
+          "change": -0.0592,
+          "psi": 0.0157
+        },
+        {
+          "skill": "azure",
+          "ref_share": 0.1921,
+          "cur_share": 0.1417,
+          "change": -0.0504,
+          "psi": 0.0184
         }
       ]
     }

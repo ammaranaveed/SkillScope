@@ -2,42 +2,42 @@
 ======================================================================
 1. OVERVIEW
 ======================================================================
-Jobs in database: 5,767
+Jobs in database: 6,860
 source
-arbeitnow    5753
-remotive       14
-Posted between: 2026-11-07 01:10:55+00:00 and 2026-12-06 18:00:45+00:00
-Remote jobs: 7.5%
+arbeitnow    6845
+remotive       15
+Posted between: 2026-11-07 01:10:55+00:00 and 2026-12-11 18:00:37+00:00
+Remote jobs: 7.4%
 
 Top locations:
 location
-London       602
-Berlin       532
-Munich       256
-Amsterdam    253
-(empty)      214
-Paris        206
-Zürich       144
-Hamburg      135
+London       679
+Berlin       608
+Munich       307
+Amsterdam    290
+(empty)      249
+Paris        248
+Zürich       170
+Hamburg      153
 
 ======================================================================
 2. SKILLS
 ======================================================================
-Jobs with >= 1 recognised skill: 2,699 (46.8%)
+Jobs with >= 1 recognised skill: 3,257 (47.5%)
 Average skills (jobs that have skills): 3.7
 
 ======================================================================
 3. WEAK LABELS FROM TITLES (rules v3)
 ======================================================================
-Titles matched by a rule: 820 of 5,767 (14.2%)
+Titles matched by a rule: 994 of 6,860 (14.5%)
                            labelled  with_skills
 family                                          
-Business Analyst                 24           14
-Cloud Engineer                   81           80
-Data Analyst                     22           22
-Data Engineer                    85           84
-Data Scientist                   45           39
-Machine Learning Engineer       131          114
-Software Engineer               432          405
+Business Analyst                 29           17
+Cloud Engineer                  106          105
+Data Analyst                     28           28
+Data Engineer                   102          101
+Data Scientist                   56           50
+Machine Learning Engineer       160          142
+Software Engineer               513          480
 
-Labelled AND with >= 1 skill (usable for the skills-only test): 758
+Labelled AND with >= 1 skill (usable for the skills-only test): 923

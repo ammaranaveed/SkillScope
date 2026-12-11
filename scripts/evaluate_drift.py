@@ -23,6 +23,8 @@ import pandas as pd
 from skillscope.config import MODELS_DIR, REPORTS_DIR
 from skillscope.db.database import connect
 from skillscope.etl.clean import load_clean_jobs
+from skillscope.etl.skill_extractor import EXCLUDED_SKILLS
+from skillscope.etl.skills import canonicalize_skill_text
 from skillscope.ml.drift import MIN_CLASS_N, compare_skill_shares, evaluate_with_ci
 from skillscope.ml.labels import to_family
 from skillscope.ml.pipeline import build_pipeline, make_classifier
@@ -36,6 +38,10 @@ REPORT_PATH = REPORTS_DIR / "drift_report.txt"
 RESULTS_PATH = REPORTS_DIR / "drift_results.json"
 DEPLOYED = "deployed"
 TWIN = "text-only twin"
+
+# Skills our live extractor skips on purpose (or finds more strictly than the 2023 pipeline):
+# their live share is 0% or too low by construction, so comparing them would be misleading.
+NOT_COMPARABLE = sorted(EXCLUDED_SKILLS | {"r"})
 _lines: list[str] = []
 
 
@@ -170,7 +176,10 @@ def main() -> int:
     out(pd.DataFrame(rows).to_string(index=False))
     for key, (description, _y, _X) in settings.items():
         out(f"  {key} = {description}")
+    out("Live rows in C by source: "
+        + ", ".join(f"{name}: {count}" for name, count in c["source"].value_counts().items()))
     out("Macro-F1 is the main metric. Accuracy is dominated by the biggest family in each set.")
+    out("The three sets contain different mixes of families, so their scores are not directly comparable.")
 
     section(f"3. RECALL PER FAMILY (deployed model; shown only when n >= {MIN_CLASS_N})")
     recall_rows = []
@@ -198,14 +207,20 @@ def main() -> int:
     section("5. DATA DRIFT: how often is each skill listed? (2023 Jan-Sep vs live, same rule family)")
     out(f"Mean skills per posting (postings with >= 1 skill): 2023 {train['n_skills'].mean():.1f}, "
         f"live {live['n_skills'].mean():.1f}  (extraction methods differ)")
+    out("Not compared (our live extractor skips them or is stricter than the 2023 pipeline): "
+        + ", ".join(NOT_COMPARABLE))
+    out("Alias spellings are merged (for example 'powerbi' -> 'power bi').")
+    out("Our extraction finds fewer skills per posting, which pushes every live share down:")
+    out("so 'listed MORE often' is stronger evidence than 'listed LESS often'.")
     drift: dict = {}
     for family in reliable:
-        ref = train.loc[train["rule"] == family, "skills"]
-        cur = live.loc[live["rule"] == family, "skills"]
+        ref = train.loc[train["rule"] == family, "skills"].map(canonicalize_skill_text)
+        cur = live.loc[live["rule"] == family, "skills"].map(canonicalize_skill_text)
         if len(cur) < MIN_CLASS_N:
             out(f"\n{family}: only {len(cur)} live postings -> too few to compare")
             continue
         table = compare_skill_shares(ref, cur)
+        table = table.drop(index=[s for s in NOT_COMPARABLE if s in table.index])
         main_skills = table[(table["ref_share"] >= 0.05) | (table["cur_share"] >= 0.05)]
         mean_psi = float(main_skills["psi"].mean()) if len(main_skills) else 0.0
         up = table[table["change"] > 0].head(6)
@@ -230,6 +245,7 @@ def main() -> int:
                 "rules_version": RULES_VERSION,
                 "reliable_families": reliable,
                 "min_class_n": MIN_CLASS_N,
+                "not_comparable_skills": NOT_COMPARABLE,
                 "live_jobs": int(len(live_all)),
                 "live_jobs_with_skills": int(len(live)),
                 "settings": results,
