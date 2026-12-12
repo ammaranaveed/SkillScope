@@ -2,7 +2,16 @@
 
 from __future__ import annotations
 
+import re
+
 import pandas as pd
+
+_SENIOR_PREFIX = re.compile(r"^Senior\s+")
+
+
+def family_of(label: str) -> str:
+    """One label to its role family: 'Senior Data Engineer' -> 'Data Engineer'."""
+    return _SENIOR_PREFIX.sub("", label)
 
 
 def to_family(labels: pd.Series) -> pd.Series:

@@ -1,0 +1,864 @@
+{
+  "schema_version": 1,
+  "source": "Luke Barousse Data Jobs (Hugging Face), Apache-2.0",
+  "period": {
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+  },
+  "totals": {
+    "rows": 784896,
+    "rows_with_skills": 667989,
+    "share_with_skills": 0.8511,
+    "remote_share": 0.0886
+  },
+  "class_counts": [
+    {
+      "label": "Data Analyst",
+      "count": 195874,
+      "share": 0.2496
+    },
+    {
+      "label": "Data Engineer",
+      "count": 186008,
+      "share": 0.237
+    },
+    {
+      "label": "Data Scientist",
+      "count": 172118,
+      "share": 0.2193
+    },
+    {
+      "label": "Business Analyst",
+      "count": 49015,
+      "share": 0.0624
+    },
+    {
+      "label": "Software Engineer",
+      "count": 44835,
+      "share": 0.0571
+    },
+    {
+      "label": "Senior Data Engineer",
+      "count": 44523,
+      "share": 0.0567
+    },
+    {
+      "label": "Senior Data Scientist",
+      "count": 36937,
+      "share": 0.0471
+    },
+    {
+      "label": "Senior Data Analyst",
+      "count": 29194,
+      "share": 0.0372
+    },
+    {
+      "label": "Machine Learning Engineer",
+      "count": 14070,
+      "share": 0.0179
+    },
+    {
+      "label": "Cloud Engineer",
+      "count": 12322,
+      "share": 0.0157
+    }
+  ],
+  "family_counts": [
+    {
+      "label": "Data Engineer",
+      "count": 230531,
+      "share": 0.2937
+    },
+    {
+      "label": "Data Analyst",
+      "count": 225068,
+      "share": 0.2867
+    },
+    {
+      "label": "Data Scientist",
+      "count": 209055,
+      "share": 0.2663
+    },
+    {
+      "label": "Business Analyst",
+      "count": 49015,
+      "share": 0.0624
+    },
+    {
+      "label": "Software Engineer",
+      "count": 44835,
+      "share": 0.0571
+    },
+    {
+      "label": "Machine Learning Engineer",
+      "count": 14070,
+      "share": 0.0179
+    },
+    {
+      "label": "Cloud Engineer",
+      "count": 12322,
+      "share": 0.0157
+    }
+  ],
+  "monthly_postings": [
+    {
+      "month": "2023-01",
+      "count": 91738
+    },
+    {
+      "month": "2023-02",
+      "count": 64516
+    },
+    {
+      "month": "2023-03",
+      "count": 64036
+    },
+    {
+      "month": "2023-04",
+      "count": 62865
+    },
+    {
+      "month": "2023-05",
+      "count": 52067
+    },
+    {
+      "month": "2023-06",
+      "count": 61523
+    },
+    {
+      "month": "2023-07",
+      "count": 63705
+    },
+    {
+      "month": "2023-08",
+      "count": 75015
+    },
+    {
+      "month": "2023-09",
+      "count": 62284
+    },
+    {
+      "month": "2023-10",
+      "count": 66532
+    },
+    {
+      "month": "2023-11",
+      "count": 64367
+    },
+    {
+      "month": "2023-12",
+      "count": 56248
+    }
+  ],
+  "top_skills": [
+    {
+      "skill": "sql",
+      "count": 384431,
+      "share": 0.5755
+    },
+    {
+      "skill": "python",
+      "count": 380495,
+      "share": 0.5696
+    },
+    {
+      "skill": "aws",
+      "count": 145229,
+      "share": 0.2174
+    },
+    {
+      "skill": "azure",
+      "count": 132400,
+      "share": 0.1982
+    },
+    {
+      "skill": "r",
+      "count": 130749,
+      "share": 0.1957
+    },
+    {
+      "skill": "tableau",
+      "count": 127101,
+      "share": 0.1903
+    },
+    {
+      "skill": "excel",
+      "count": 126894,
+      "share": 0.19
+    },
+    {
+      "skill": "spark",
+      "count": 114495,
+      "share": 0.1714
+    },
+    {
+      "skill": "power bi",
+      "count": 98185,
+      "share": 0.147
+    },
+    {
+      "skill": "java",
+      "count": 85490,
+      "share": 0.128
+    },
+    {
+      "skill": "hadoop",
+      "count": 64781,
+      "share": 0.097
+    },
+    {
+      "skill": "scala",
+      "count": 56826,
+      "share": 0.0851
+    },
+    {
+      "skill": "snowflake",
+      "count": 54964,
+      "share": 0.0823
+    },
+    {
+      "skill": "databricks",
+      "count": 53131,
+      "share": 0.0795
+    },
+    {
+      "skill": "gcp",
+      "count": 50669,
+      "share": 0.0759
+    },
+    {
+      "skill": "git",
+      "count": 50176,
+      "share": 0.0751
+    },
+    {
+      "skill": "kafka",
+      "count": 49885,
+      "share": 0.0747
+    },
+    {
+      "skill": "airflow",
+      "count": 45191,
+      "share": 0.0677
+    },
+    {
+      "skill": "oracle",
+      "count": 45168,
+      "share": 0.0676
+    },
+    {
+      "skill": "nosql",
+      "count": 45022,
+      "share": 0.0674
+    },
+    {
+      "skill": "docker",
+      "count": 41658,
+      "share": 0.0624
+    },
+    {
+      "skill": "sas",
+      "count": 41648,
+      "share": 0.0623
+    },
+    {
+      "skill": "sql server",
+      "count": 40148,
+      "share": 0.0601
+    },
+    {
+      "skill": "go",
+      "count": 38595,
+      "share": 0.0578
+    },
+    {
+      "skill": "kubernetes",
+      "count": 37300,
+      "share": 0.0558
+    },
+    {
+      "skill": "redshift",
+      "count": 33367,
+      "share": 0.05
+    },
+    {
+      "skill": "tensorflow",
+      "count": 33163,
+      "share": 0.0496
+    },
+    {
+      "skill": "pandas",
+      "count": 32161,
+      "share": 0.0481
+    },
+    {
+      "skill": "pyspark",
+      "count": 32159,
+      "share": 0.0481
+    },
+    {
+      "skill": "flow",
+      "count": 31920,
+      "share": 0.0478
+    }
+  ],
+  "top_pairs": [
+    {
+      "pair": [
+        "python",
+        "sql"
+      ],
+      "count": 252914,
+      "share": 0.3786
+    },
+    {
+      "pair": [
+        "python",
+        "r"
+      ],
+      "count": 119697,
+      "share": 0.1792
+    },
+    {
+      "pair": [
+        "aws",
+        "python"
+      ],
+      "count": 109949,
+      "share": 0.1646
+    },
+    {
+      "pair": [
+        "sql",
+        "tableau"
+      ],
+      "count": 96404,
+      "share": 0.1443
+    },
+    {
+      "pair": [
+        "python",
+        "spark"
+      ],
+      "count": 93242,
+      "share": 0.1396
+    },
+    {
+      "pair": [
+        "r",
+        "sql"
+      ],
+      "count": 91319,
+      "share": 0.1367
+    },
+    {
+      "pair": [
+        "aws",
+        "sql"
+      ],
+      "count": 91265,
+      "share": 0.1366
+    },
+    {
+      "pair": [
+        "azure",
+        "sql"
+      ],
+      "count": 90283,
+      "share": 0.1352
+    },
+    {
+      "pair": [
+        "azure",
+        "python"
+      ],
+      "count": 88948,
+      "share": 0.1332
+    },
+    {
+      "pair": [
+        "python",
+        "tableau"
+      ],
+      "count": 79918,
+      "share": 0.1196
+    },
+    {
+      "pair": [
+        "spark",
+        "sql"
+      ],
+      "count": 77431,
+      "share": 0.1159
+    },
+    {
+      "pair": [
+        "java",
+        "python"
+      ],
+      "count": 70317,
+      "share": 0.1053
+    },
+    {
+      "pair": [
+        "power bi",
+        "sql"
+      ],
+      "count": 70187,
+      "share": 0.1051
+    },
+    {
+      "pair": [
+        "excel",
+        "sql"
+      ],
+      "count": 66850,
+      "share": 0.1001
+    },
+    {
+      "pair": [
+        "aws",
+        "azure"
+      ],
+      "count": 59002,
+      "share": 0.0883
+    }
+  ],
+  "by_family": {
+    "skills": [
+      "sql",
+      "python",
+      "aws",
+      "azure",
+      "r",
+      "tableau",
+      "excel",
+      "spark",
+      "power bi",
+      "java",
+      "hadoop",
+      "scala"
+    ],
+    "families": [
+      "Data Engineer",
+      "Data Analyst",
+      "Data Scientist",
+      "Software Engineer",
+      "Business Analyst",
+      "Machine Learning Engineer",
+      "Cloud Engineer"
+    ],
+    "family_sizes": {
+      "Data Engineer": 210744,
+      "Data Analyst": 184080,
+      "Data Scientist": 177729,
+      "Software Engineer": 37587,
+      "Business Analyst": 36724,
+      "Machine Learning Engineer": 12164,
+      "Cloud Engineer": 8961
+    },
+    "share": {
+      "Data Engineer": {
+        "sql": 0.6717,
+        "python": 0.6488,
+        "aws": 0.3857,
+        "azure": 0.3643,
+        "r": 0.0719,
+        "tableau": 0.1112,
+        "excel": 0.0473,
+        "spark": 0.3304,
+        "power bi": 0.1091,
+        "java": 0.2165,
+        "hadoop": 0.1737,
+        "scala": 0.1769
+      },
+      "Data Analyst": {
+        "sql": 0.5977,
+        "python": 0.3703,
+        "aws": 0.0606,
+        "azure": 0.0716,
+        "r": 0.1966,
+        "tableau": 0.3063,
+        "excel": 0.4078,
+        "spark": 0.0347,
+        "power bi": 0.2465,
+        "java": 0.0326,
+        "hadoop": 0.0282,
+        "scala": 0.0127
+      },
+      "Data Scientist": {
+        "sql": 0.5486,
+        "python": 0.7849,
+        "aws": 0.1895,
+        "azure": 0.1528,
+        "r": 0.4063,
+        "tableau": 0.1989,
+        "excel": 0.1171,
+        "spark": 0.1737,
+        "power bi": 0.1042,
+        "java": 0.1089,
+        "hadoop": 0.1071,
+        "scala": 0.0744
+      },
+      "Software Engineer": {
+        "sql": 0.3276,
+        "python": 0.4051,
+        "aws": 0.2774,
+        "azure": 0.1887,
+        "r": 0.0331,
+        "tableau": 0.0477,
+        "excel": 0.0695,
+        "spark": 0.0931,
+        "power bi": 0.0376,
+        "java": 0.2617,
+        "hadoop": 0.048,
+        "scala": 0.0609
+      },
+      "Business Analyst": {
+        "sql": 0.4719,
+        "python": 0.22,
+        "aws": 0.0496,
+        "azure": 0.069,
+        "r": 0.1096,
+        "tableau": 0.2535,
+        "excel": 0.4655,
+        "spark": 0.0202,
+        "power bi": 0.2515,
+        "java": 0.0305,
+        "hadoop": 0.017,
+        "scala": 0.0064
+      },
+      "Machine Learning Engineer": {
+        "sql": 0.2865,
+        "python": 0.7951,
+        "aws": 0.3107,
+        "azure": 0.2243,
+        "r": 0.1291,
+        "tableau": 0.0331,
+        "excel": 0.0478,
+        "spark": 0.223,
+        "power bi": 0.0212,
+        "java": 0.1927,
+        "hadoop": 0.0981,
+        "scala": 0.0927
+      },
+      "Cloud Engineer": {
+        "sql": 0.2482,
+        "python": 0.3472,
+        "aws": 0.3426,
+        "azure": 0.3279,
+        "r": 0.0401,
+        "tableau": 0.0459,
+        "excel": 0.0853,
+        "spark": 0.0722,
+        "power bi": 0.0427,
+        "java": 0.1354,
+        "hadoop": 0.0355,
+        "scala": 0.037
+      }
+    }
+  },
+  "monthly_skill_share": {
+    "sql": [
+      {
+        "month": "2023-01",
+        "share": 0.5792
+      },
+      {
+        "month": "2023-02",
+        "share": 0.5862
+      },
+      {
+        "month": "2023-03",
+        "share": 0.5776
+      },
+      {
+        "month": "2023-04",
+        "share": 0.5737
+      },
+      {
+        "month": "2023-05",
+        "share": 0.5963
+      },
+      {
+        "month": "2023-06",
+        "share": 0.5915
+      },
+      {
+        "month": "2023-07",
+        "share": 0.5834
+      },
+      {
+        "month": "2023-08",
+        "share": 0.576
+      },
+      {
+        "month": "2023-09",
+        "share": 0.5659
+      },
+      {
+        "month": "2023-10",
+        "share": 0.5575
+      },
+      {
+        "month": "2023-11",
+        "share": 0.5594
+      },
+      {
+        "month": "2023-12",
+        "share": 0.5579
+      }
+    ],
+    "python": [
+      {
+        "month": "2023-01",
+        "share": 0.5678
+      },
+      {
+        "month": "2023-02",
+        "share": 0.5723
+      },
+      {
+        "month": "2023-03",
+        "share": 0.5723
+      },
+      {
+        "month": "2023-04",
+        "share": 0.5625
+      },
+      {
+        "month": "2023-05",
+        "share": 0.5922
+      },
+      {
+        "month": "2023-06",
+        "share": 0.5828
+      },
+      {
+        "month": "2023-07",
+        "share": 0.5721
+      },
+      {
+        "month": "2023-08",
+        "share": 0.5688
+      },
+      {
+        "month": "2023-09",
+        "share": 0.5598
+      },
+      {
+        "month": "2023-10",
+        "share": 0.5547
+      },
+      {
+        "month": "2023-11",
+        "share": 0.5641
+      },
+      {
+        "month": "2023-12",
+        "share": 0.57
+      }
+    ],
+    "aws": [
+      {
+        "month": "2023-01",
+        "share": 0.2126
+      },
+      {
+        "month": "2023-02",
+        "share": 0.2189
+      },
+      {
+        "month": "2023-03",
+        "share": 0.223
+      },
+      {
+        "month": "2023-04",
+        "share": 0.2146
+      },
+      {
+        "month": "2023-05",
+        "share": 0.2288
+      },
+      {
+        "month": "2023-06",
+        "share": 0.2195
+      },
+      {
+        "month": "2023-07",
+        "share": 0.22
+      },
+      {
+        "month": "2023-08",
+        "share": 0.2169
+      },
+      {
+        "month": "2023-09",
+        "share": 0.214
+      },
+      {
+        "month": "2023-10",
+        "share": 0.211
+      },
+      {
+        "month": "2023-11",
+        "share": 0.2144
+      },
+      {
+        "month": "2023-12",
+        "share": 0.2193
+      }
+    ],
+    "azure": [
+      {
+        "month": "2023-01",
+        "share": 0.1947
+      },
+      {
+        "month": "2023-02",
+        "share": 0.1991
+      },
+      {
+        "month": "2023-03",
+        "share": 0.1996
+      },
+      {
+        "month": "2023-04",
+        "share": 0.1948
+      },
+      {
+        "month": "2023-05",
+        "share": 0.2005
+      },
+      {
+        "month": "2023-06",
+        "share": 0.2015
+      },
+      {
+        "month": "2023-07",
+        "share": 0.2006
+      },
+      {
+        "month": "2023-08",
+        "share": 0.1914
+      },
+      {
+        "month": "2023-09",
+        "share": 0.2001
+      },
+      {
+        "month": "2023-10",
+        "share": 0.1981
+      },
+      {
+        "month": "2023-11",
+        "share": 0.2001
+      },
+      {
+        "month": "2023-12",
+        "share": 0.2017
+      }
+    ],
+    "r": [
+      {
+        "month": "2023-01",
+        "share": 0.2067
+      },
+      {
+        "month": "2023-02",
+        "share": 0.2023
+      },
+      {
+        "month": "2023-03",
+        "share": 0.2032
+      },
+      {
+        "month": "2023-04",
+        "share": 0.1964
+      },
+      {
+        "month": "2023-05",
+        "share": 0.2056
+      },
+      {
+        "month": "2023-06",
+        "share": 0.2021
+      },
+      {
+        "month": "2023-07",
+        "share": 0.1976
+      },
+      {
+        "month": "2023-08",
+        "share": 0.2046
+      },
+      {
+        "month": "2023-09",
+        "share": 0.181
+      },
+      {
+        "month": "2023-10",
+        "share": 0.1812
+      },
+      {
+        "month": "2023-11",
+        "share": 0.1809
+      },
+      {
+        "month": "2023-12",
+        "share": 0.1788
+      }
+    ],
+    "tableau": [
+      {
+        "month": "2023-01",
+        "share": 0.1873
+      },
+      {
+        "month": "2023-02",
+        "share": 0.1973
+      },
+      {
+        "month": "2023-03",
+        "share": 0.1945
+      },
+      {
+        "month": "2023-04",
+        "share": 0.1925
+      },
+      {
+        "month": "2023-05",
+        "share": 0.2034
+      },
+      {
+        "month": "2023-06",
+        "share": 0.1975
+      },
+      {
+        "month": "2023-07",
+        "share": 0.1969
+      },
+      {
+        "month": "2023-08",
+        "share": 0.1963
+      },
+      {
+        "month": "2023-09",
+        "share": 0.1829
+      },
+      {
+        "month": "2023-10",
+        "share": 0.1803
+      },
+      {
+        "month": "2023-11",
+        "share": 0.1761
+      },
+      {
+        "month": "2023-12",
+        "share": 0.1783
+      }
+    ]
+  },
+  "generated_at": "2026-12-12T07:01:33+00:00"
+}
