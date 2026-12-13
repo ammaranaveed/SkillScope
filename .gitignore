@@ -30,3 +30,9 @@ frontend/dist/
 .vscode/
 .DS_Store
 *.log
+
+# A second virtual environment used to test the API with only its own libraries
+.venv-api/
+
+# The small database copy used by the online demo is committed on purpose
+!deploy/skillscope_deploy.db
