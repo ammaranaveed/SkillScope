@@ -19,7 +19,7 @@ from skillscope.db.database import connect, last_successful_sync
 HISTORICAL_FILE = "historical_summary.json"
 HISTORICAL_HINT = "Run: python scripts/build_historical_summary.py"
 LIVE_NOTE = (
-    "Live data is a short snapshot (about a month) from job boards, "
+    "Live data is a short snapshot from job boards (the posting dates are shown on the Overview page), "
     "so no live trend is shown."
 )
 
