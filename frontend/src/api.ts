@@ -1,11 +1,16 @@
 import type {
+  DriftData,
   FilterOptions,
   Health,
   JobQuery,
   JobsPage,
+  ModelsData,
   OverviewData,
   PredictBody,
   PredictResponse,
+  SkillsData,
+  SyncStatus,
+  TrendsData,
 } from "./types";
 
 const BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "") ?? "http://127.0.0.1:8000";
@@ -24,7 +29,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     response = await fetch(`${BASE}${path}`, init);
   } catch {
-    throw new ApiError("Cannot reach the API. Is the backend running?", 0);
+    throw new ApiError("Cannot reach the API. If this is the online demo, its free server may still be waking up (about a minute). Otherwise start the backend with .\\scripts\\dev.ps1.", 0);
   }
 
   if (!response.ok) {
@@ -59,8 +64,13 @@ function toQuery(query: JobQuery): string {
 export const api = {
   health: () => request<Health>("/api/health"),
   overview: () => request<OverviewData>("/api/analytics/overview"),
+  skills: () => request<SkillsData>("/api/analytics/skills"),
+  trends: () => request<TrendsData>("/api/analytics/trends"),
   jobFilters: () => request<FilterOptions>("/api/jobs/filters"),
   jobs: (query: JobQuery) => request<JobsPage>(`/api/jobs?${toQuery(query)}`),
+  models: () => request<ModelsData>("/api/models"),
+  syncStatus: () => request<SyncStatus>("/api/sync/status"),
+  drift: () => request<DriftData>("/api/drift"),
   predict: (body: PredictBody) =>
     request<PredictResponse>("/api/predict", {
       method: "POST",

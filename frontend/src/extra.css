@@ -1,0 +1,24 @@
+/* Added in the second frontend step. Loaded after index.css, so these rules win. */
+
+/* A solid dot plus a separate pulsing ring: the dot itself can never disappear. */
+.status-dot { position: relative; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--dot, var(--mint)); animation: none; box-shadow: none; }
+.status-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--dot, var(--mint)); animation: ring 1.9s ease-out infinite; }
+@keyframes ring { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(3.2); opacity: 0; } }
+
+/* "How to use this page" boxes */
+.howto { border-radius: 18px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); }
+.howto summary { display: flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.1rem; font-weight: 600; cursor: pointer; list-style: none; }
+.howto summary::-webkit-details-marker { display: none; }
+.howto summary::after { content: "+"; margin-left: auto; font-size: 1.3rem; color: var(--muted); transition: transform 0.3s var(--ease); }
+.howto[open] summary::after { transform: rotate(45deg); }
+.howto-body { padding: 0 1.1rem 1.1rem; }
+
+.step-num { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; font-size: 0.85rem; font-weight: 700; color: #fff; background: var(--brand); }
+
+/* Line chart draw-in animation (the path has pathLength=1) */
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s var(--ease) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Heatmap cells */
+.hm-cell { position: relative; display: grid; place-items: center; height: 38px; border-radius: 9px; font-size: 0.75rem; font-weight: 600; transition: transform 0.2s var(--ease), box-shadow 0.2s; }
+.hm-cell:hover { transform: scale(1.12); z-index: 2; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.7); }

@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { ArrowUpRight, Building2, Clock, MapPin, Search } from "lucide-react";
 import { api } from "../api";
+import { HowTo } from "../components/Help";
 import { Card, Chip, EmptyState, ErrorState, PageHeader, Skeleton, vars } from "../components/ui";
 import { colorFor } from "../lib/families";
 import { fmtInt, timeAgo } from "../lib/format";
 import { useApi, useDebounced } from "../lib/hooks";
 import type { JobItem } from "../types";
-
-const PAGE_SIZE = 12;
 
 interface Filters {
   q: string;
@@ -18,6 +17,7 @@ interface Filters {
 }
 
 const INITIAL: Filters = { q: "", source: "", family: "", skill: "", remote: "any" };
+const PAGE_SIZES = [12, 24, 48];
 
 function JobCard({ job, index }: { job: JobItem; index: number }) {
   return (
@@ -62,6 +62,7 @@ function JobCard({ job, index }: { job: JobItem; index: number }) {
 export default function Jobs() {
   const [filters, setFilters] = useState<Filters>(INITIAL);
   const [offset, setOffset] = useState(0);
+  const [pageSize, setPageSize] = useState(12);
   const debouncedQuery = useDebounced(filters.q, 350);
 
   const options = useApi(api.jobFilters, []);
@@ -73,10 +74,10 @@ export default function Jobs() {
         family: filters.family,
         skill: filters.skill,
         remote: filters.remote === "any" ? null : filters.remote === "remote",
-        limit: PAGE_SIZE,
+        limit: pageSize,
         offset,
       }),
-    [debouncedQuery, filters.source, filters.family, filters.skill, filters.remote, offset],
+    [debouncedQuery, filters.source, filters.family, filters.skill, filters.remote, offset, pageSize],
   );
 
   const update = (patch: Partial<Filters>) => {
@@ -90,7 +91,7 @@ export default function Jobs() {
 
   const total = jobs.data?.total ?? 0;
   const from = total ? offset + 1 : 0;
-  const to = Math.min(offset + PAGE_SIZE, total);
+  const to = Math.min(offset + pageSize, total);
   const filtersActive = JSON.stringify(filters) !== JSON.stringify(INITIAL);
 
   return (
@@ -103,10 +104,19 @@ export default function Jobs() {
             Fresh listings, <span className="gradient-text">filtered your way</span>
           </>
         }
-        subtitle="Search live postings by title, skill, role family and more. Every card links to the original posting."
+        subtitle="Search live postings by title, skill, role and more. Every card links to the original posting."
       />
 
-      <Card className="rise mb-6 p-5 sm:p-6" spotlight={false} style={vars({ "--i": 1 })}>
+      <HowTo
+        steps={[
+          <>Type a word from the job title in the search box, for example “data engineer”.</>,
+          <>Click a <strong>Role</strong> chip (its colour is the role) or a <strong>Skill</strong> chip to keep only matching jobs. Click it again to switch it off.</>,
+          <>Use <strong>Remote / On-site</strong> and the <strong>source</strong> menu to narrow it down. “Clear all filters” resets everything.</>,
+          <>The number of pages depends on your filters: fewer filters mean more pages. Use “Per page” to see more jobs at once, and “View on …” to open the original ad.</>,
+        ]}
+      />
+
+      <Card className="rise mb-6 mt-6 p-5 sm:p-6" spotlight={false} style={vars({ "--i": 1 })}>
         <div className="grid gap-3 md:grid-cols-[1fr_auto_auto]">
           <div className="relative">
             <Search className="t-dim pointer-events-none absolute left-4 top-1/2 -translate-y-1/2" size={18} />
@@ -180,22 +190,42 @@ export default function Jobs() {
         />
       ) : (
         <>
-          <p className="t-muted mb-4 px-1 text-sm" aria-live="polite">
-            Showing {fmtInt(from)}–{fmtInt(to)} of {fmtInt(total)} jobs
-          </p>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-1">
+            <p className="t-muted text-sm" aria-live="polite">
+              Showing {fmtInt(from)}–{fmtInt(to)} of {fmtInt(total)} jobs
+            </p>
+            <label className="t-muted flex items-center gap-2 text-sm">
+              Per page
+              <select
+                className="input"
+                style={{ width: "auto", paddingTop: ".45rem", paddingBottom: ".45rem" }}
+                value={pageSize}
+                onChange={(event) => {
+                  setPageSize(Number(event.target.value));
+                  setOffset(0);
+                }}
+              >
+                {PAGE_SIZES.map((size) => (
+                  <option key={size} value={size}>
+                    {size}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
           <div className={`space-y-4 transition-opacity duration-300 ${jobs.loading ? "opacity-50" : "opacity-100"}`}>
             {jobs.data.items.map((job, index) => (
               <JobCard key={job.id} job={job} index={index} />
             ))}
           </div>
           <div className="mt-8 flex items-center justify-between gap-3">
-            <button type="button" className="btn btn-ghost" disabled={offset === 0 || jobs.loading} onClick={() => goTo(Math.max(0, offset - PAGE_SIZE))}>
+            <button type="button" className="btn btn-ghost" disabled={offset === 0 || jobs.loading} onClick={() => goTo(Math.max(0, offset - pageSize))}>
               ← Previous
             </button>
             <span className="t-dim text-sm">
-              Page {Math.floor(offset / PAGE_SIZE) + 1} of {Math.max(1, Math.ceil(total / PAGE_SIZE))}
+              Page {Math.floor(offset / pageSize) + 1} of {Math.max(1, Math.ceil(total / pageSize))}
             </span>
-            <button type="button" className="btn btn-ghost" disabled={offset + PAGE_SIZE >= total || jobs.loading} onClick={() => goTo(offset + PAGE_SIZE)}>
+            <button type="button" className="btn btn-ghost" disabled={offset + pageSize >= total || jobs.loading} onClick={() => goTo(offset + pageSize)}>
               Next →
             </button>
           </div>

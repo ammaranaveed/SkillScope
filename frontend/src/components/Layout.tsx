@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { Briefcase, LayoutDashboard, Menu, Sparkles, X } from "lucide-react";
+import { Briefcase, Cpu, LayoutDashboard, Menu, Sparkles, TrendingUp, X } from "lucide-react";
 import { api } from "../api";
 import { Logo } from "./Logo";
 import { vars } from "./ui";
@@ -8,7 +8,9 @@ import { vars } from "./ui";
 const NAV = [
   { to: "/", label: "Overview", Icon: LayoutDashboard, color: "var(--coral)" },
   { to: "/jobs", label: "Explore jobs", Icon: Briefcase, color: "var(--amber)" },
+  { to: "/skills", label: "Skills", Icon: TrendingUp, color: "var(--mint)" },
   { to: "/predict", label: "Role predictor", Icon: Sparkles, color: "var(--pink)" },
+  { to: "/lab", label: "Model lab", Icon: Cpu, color: "var(--violet)" },
 ];
 
 type Status = "checking" | "ok" | "degraded" | "down";
@@ -17,7 +19,7 @@ const STATUS_LABEL: Record<Status, string> = {
   checking: "Checking the API…",
   ok: "API online",
   degraded: "API online · a model or data file is missing",
-  down: "API offline",
+  down: "API not reachable (an online free server may need about a minute to wake up)",
 };
 const STATUS_COLOR: Record<Status, string> = {
   checking: "var(--muted)",
@@ -42,7 +44,7 @@ function ApiStatus() {
         });
     };
     check();
-    const id = window.setInterval(check, 30000);
+    const id = window.setInterval(check, 15000);
     return () => {
       alive = false;
       window.clearInterval(id);

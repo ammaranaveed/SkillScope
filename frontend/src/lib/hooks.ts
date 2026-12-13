@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ApiError } from "../api";
 
 export interface ApiState<T> {
   data: T | null;
@@ -6,6 +7,13 @@ export interface ApiState<T> {
   loading: boolean;
   reload: () => void;
 }
+
+// An online free server that went to sleep answers nothing for about a minute.
+// For a remote API we keep trying quietly; for a local API we fail straight away.
+const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://127.0.0.1:8000";
+const REMOTE_API = !/^https?:\/\/(localhost|127\.0\.0\.1)/.test(API_URL);
+const WAKE_RETRIES = REMOTE_API ? 14 : 0;
+const WAKE_DELAY_MS = 5000;
 
 /** Load data from the API; reloads when `deps` change. Old data stays visible while new data loads. */
 export function useApi<T>(loader: () => Promise<T>, deps: readonly unknown[]): ApiState<T> {
@@ -18,18 +26,28 @@ export function useApi<T>(loader: () => Promise<T>, deps: readonly unknown[]): A
 
   useEffect(() => {
     let cancelled = false;
+    let timer = 0;
     setState((previous) => ({ ...previous, loading: true, error: null }));
-    loader()
-      .then((data) => {
-        if (!cancelled) setState({ data, error: null, loading: false });
-      })
-      .catch((error: unknown) => {
-        if (!cancelled) {
+
+    const attempt = (count: number) => {
+      loader()
+        .then((data) => {
+          if (!cancelled) setState({ data, error: null, loading: false });
+        })
+        .catch((error: unknown) => {
+          if (cancelled) return;
+          if (error instanceof ApiError && error.status === 0 && count < WAKE_RETRIES) {
+            timer = window.setTimeout(() => attempt(count + 1), WAKE_DELAY_MS);
+            return;
+          }
           setState({ data: null, error: error instanceof Error ? error.message : "Something went wrong", loading: false });
-        }
-      });
+        });
+    };
+    attempt(0);
+
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [...deps, tick]);

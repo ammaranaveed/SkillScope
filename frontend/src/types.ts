@@ -89,6 +89,154 @@ export interface OverviewData {
   notes: string[];
 }
 
+export interface PairCount {
+  pair: [string, string];
+  count: number;
+  share: number;
+}
+
+export interface SkillsData {
+  historical: {
+    period: { start: string; end: string } | null;
+    top_skills: SkillCount[];
+    top_pairs: PairCount[];
+    by_family: {
+      skills: string[];
+      families: string[];
+      family_sizes: Record<string, number>;
+      share: Record<string, Record<string, number>>;
+    };
+  };
+  live: { jobs_with_skills: number; skill_share_base: string; top_skills: SkillCount[] };
+  attribution: SourceCredit[];
+  notes: string[];
+}
+
+export interface TrendsData {
+  period: { start: string; end: string } | null;
+  monthly_postings: { month: string; count: number }[];
+  monthly_skill_share: Record<string, { month: string; share: number }[]>;
+  note: string;
+}
+
+export interface SkillShift {
+  skill: string;
+  ref_share: number;
+  cur_share: number;
+  change: number;
+  psi: number;
+}
+
+export interface FamilyDrift {
+  n_ref: number;
+  n_live: number;
+  mean_psi: number;
+  up: SkillShift[];
+  down: SkillShift[];
+}
+
+export interface ScoreSet {
+  n: number;
+  accuracy: number;
+  accuracy_ci: [number, number];
+  macro_f1: number;
+  macro_f1_ci: [number, number];
+}
+
+export interface SettingResult {
+  description: string;
+  deployed: ScoreSet;
+  "text-only twin": ScoreSet;
+}
+
+export interface RuleValidation {
+  rules_version: string;
+  checked_rows: number;
+  min_precision: number;
+  precision: Record<string, number>;
+  reliable: string[];
+  unvalidated: string[];
+}
+
+export interface DriftData {
+  generated_at: string;
+  drift: {
+    rules_version: string;
+    reliable_families: string[];
+    min_class_n: number;
+    not_comparable_skills?: string[];
+    live_jobs: number;
+    live_jobs_with_skills: number;
+    settings: Record<string, SettingResult>;
+    data_drift: Record<string, FamilyDrift>;
+  };
+  weak_label_validation: RuleValidation | null;
+  notes: string[];
+}
+
+export interface Metrics {
+  accuracy: number;
+  macro_f1: number;
+  weighted_f1: number;
+}
+
+export interface ModelInfo {
+  track: string;
+  description: string;
+  feature_set: string;
+  label_mode: string;
+  available: boolean;
+  status: string;
+  file_size_kb: number | null;
+  classifier: string | null;
+  params: Record<string, unknown> | null;
+  cv_macro_f1: number | null;
+  test_metrics: Metrics | null;
+  majority_baseline: Metrics | null;
+  train_rows: number | null;
+  test_rows: number | null;
+  train_period: string[] | null;
+  test_period: string[] | null;
+  trained_at_utc: string | null;
+  sklearn_version: string | null;
+  pandas_version: string | null;
+}
+
+export interface ModelsData {
+  models: ModelInfo[];
+  note: string;
+}
+
+export interface SyncRun {
+  id: number;
+  source: string;
+  started_at: string;
+  finished_at: string | null;
+  status: string;
+  fetched: number;
+  inserted: number;
+  already_known: number;
+  invalid: number;
+  error: string | null;
+}
+
+export interface SyncSourceStatus {
+  source: string;
+  name: string;
+  url: string;
+  jobs: number;
+  last_successful_sync: string | null;
+  hours_since_last_success: number | null;
+  last_run_status: string | null;
+  last_run_error: string | null;
+}
+
+export interface SyncStatus {
+  sources: SyncSourceStatus[];
+  recent_runs: SyncRun[];
+  total_jobs: number;
+}
+
 export interface RankedLabel {
   label: string;
   score: number;

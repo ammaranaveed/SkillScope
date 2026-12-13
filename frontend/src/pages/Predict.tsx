@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
-import { Sparkles, X } from "lucide-react";
+import { RotateCcw, Sparkles, X } from "lucide-react";
 import { api } from "../api";
+import { HowTo } from "../components/Help";
 import { Card, Chip, PageHeader, Spinner, vars } from "../components/ui";
 import { colorFor } from "../lib/families";
 import { useReady } from "../lib/hooks";
@@ -19,6 +20,14 @@ function addSkill(list: string[], raw: string): string[] {
   const skill = raw.trim().toLowerCase();
   if (!skill || skill.length > 60 || list.includes(skill) || list.length >= 50) return list;
   return [...list, skill];
+}
+
+function Role({ label }: { label: string }) {
+  return (
+    <span className="font-semibold" style={{ color: colorFor(label) }}>
+      {label}
+    </span>
+  );
 }
 
 function TrackCard({ result, accent, kicker, index }: { result: TrackResult; accent: string; kicker: string; index: number }) {
@@ -65,7 +74,10 @@ function TrackCard({ result, accent, kicker, index }: { result: TrackResult; acc
         })}
       </ol>
       {result.test_macro_f1 !== null && (
-        <p className="t-dim mt-5 text-xs">Test macro-F1 of this model on held-out 2023 data: {result.test_macro_f1.toFixed(2)}</p>
+        <p className="t-dim mt-5 text-xs">
+          Test macro-F1 of this model on held-out 2023 data: {result.test_macro_f1.toFixed(2)}.
+          {result.track === "title_skills" && " It scores about 0.96 on titles it saw in training and 0.79 on new titles."}
+        </p>
       )}
     </Card>
   );
@@ -108,6 +120,21 @@ export default function Predict() {
     setError(null);
   };
 
+  const reset = () => {
+    setTitle("");
+    setSkills([]);
+    setDraft("");
+    setSchedule("");
+    setRemote(false);
+    setResult(null);
+    setError(null);
+  };
+
+  const startOver = () => {
+    reset();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const submit = async () => {
     const finalSkills = draft.trim() ? addSkill(skills, draft) : skills;
     setSkills(finalSkills);
@@ -115,8 +142,7 @@ export default function Predict() {
     setBusy(true);
     setError(null);
     try {
-      const response = await api.predict({ job_title: title, skills: finalSkills, schedule: schedule || null, remote });
-      setResult(response);
+      setResult(await api.predict({ job_title: title, skills: finalSkills, schedule: schedule || null, remote }));
     } catch (caught) {
       setResult(null);
       setError(caught instanceof Error ? caught.message : "Something went wrong");
@@ -125,7 +151,9 @@ export default function Predict() {
     }
   };
 
-  const agreeFamily = result?.family_agreement ? result.skills_only?.predictions[0]?.label : null;
+  const nothingEntered = !title.trim() && !skills.length && !draft.trim();
+  const skillsTop = result?.skills_only?.predictions[0]?.label;
+  const titleTop = result?.title_skills?.predictions[0]?.label;
 
   return (
     <div>
@@ -140,7 +168,16 @@ export default function Predict() {
         subtitle="Enter a job title, some skills, or both. Two models answer independently, and we show where they agree."
       />
 
-      <Card className="rise p-6 sm:p-8" spotlight={false} style={vars({ "--i": 1 })}>
+      <HowTo
+        steps={[
+          <>Click a yellow <strong>example</strong> to fill the form automatically, or type your own.</>,
+          <>Write a <strong>job title</strong> and add <strong>skills</strong>: type a skill and press Enter, or click the “+ python” chips. You need at least a title or one skill.</>,
+          <>Press <strong>Suggest roles</strong>. Two cards appear: the left one looks only at the skills, the right one at the title and skills. <strong>#1 is the closest role.</strong></>,
+          <>Longer bar = ranked higher. The small number is a ranking score (it can be negative), not a percentage. Press <strong>Start over</strong> to clear the form.</>,
+        ]}
+      />
+
+      <Card className="rise mt-6 p-6 sm:p-8" spotlight={false} style={vars({ "--i": 1 })}>
         <div className="mb-6 flex flex-wrap items-center gap-2">
           <span className="t-dim mr-1 text-sm">Try an example</span>
           {EXAMPLES.map((example) => (
@@ -152,7 +189,8 @@ export default function Predict() {
 
         <div className="grid gap-6 lg:grid-cols-2">
           <div>
-            <label htmlFor="job-title" className="mb-2 block text-sm font-semibold">
+            <label htmlFor="job-title" className="mb-2 flex items-center gap-2 text-sm font-semibold">
+              <span className="step-num" style={{ width: 22, height: 22, fontSize: "0.7rem" }}>1</span>
               Job title <span className="t-dim font-normal">(optional)</span>
             </label>
             <input id="job-title" className="input" maxLength={200} placeholder="for example: Senior Data Engineer" value={title} onChange={(event) => setTitle(event.target.value)} />
@@ -160,10 +198,11 @@ export default function Predict() {
           </div>
 
           <div>
-            <label htmlFor="skill-input" className="mb-2 block text-sm font-semibold">
-              Skills <span className="t-dim font-normal">(press Enter or comma to add)</span>
+            <label htmlFor="skill-input" className="mb-2 flex items-center gap-2 text-sm font-semibold">
+              <span className="step-num" style={{ width: 22, height: 22, fontSize: "0.7rem" }}>2</span>
+              Skills <span className="t-dim font-normal">(type, then press Enter)</span>
             </label>
-            <div className="input flex min-h-[3.1rem] flex-wrap items-center gap-2 !py-2">
+            <div className="input flex min-h-[3.1rem] flex-wrap items-center gap-2" style={{ paddingTop: ".5rem", paddingBottom: ".5rem" }}>
               {skills.map((skill) => (
                 <span key={skill} className="chip" style={vars({ "--c": "var(--mint)" })}>
                   {skill}
@@ -194,9 +233,10 @@ export default function Predict() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-5">
+        <div className="mt-6 flex flex-wrap items-end gap-5">
           <div className="min-w-[10rem]">
-            <label htmlFor="schedule" className="mb-2 block text-sm font-semibold">
+            <label htmlFor="schedule" className="mb-2 flex items-center gap-2 text-sm font-semibold">
+              <span className="step-num" style={{ width: 22, height: 22, fontSize: "0.7rem" }}>3</span>
               Schedule <span className="t-dim font-normal">(optional)</span>
             </label>
             <select id="schedule" className="input" value={schedule} onChange={(event) => setSchedule(event.target.value)}>
@@ -206,12 +246,15 @@ export default function Predict() {
               ))}
             </select>
           </div>
-          <div className="flex items-center gap-3 pt-6">
+          <div className="flex items-center gap-3 pb-3">
             <button type="button" role="switch" aria-checked={remote} aria-label="Remote role" className="switch" onClick={() => setRemote((value) => !value)} />
             <span className="text-sm font-medium">Remote role</span>
           </div>
           <div className="flex-1" />
-          <button type="button" className="btn btn-primary" disabled={busy || (!title.trim() && !skills.length && !draft.trim())} onClick={submit}>
+          <button type="button" className="btn btn-ghost" onClick={startOver} disabled={nothingEntered && !result && !error}>
+            <RotateCcw size={16} /> Start over
+          </button>
+          <button type="button" className="btn btn-primary" disabled={busy || nothingEntered} onClick={submit}>
             {busy ? <Spinner /> : <Sparkles size={18} />} {busy ? "Thinking…" : "Suggest roles"}
           </button>
         </div>
@@ -227,15 +270,27 @@ export default function Predict() {
 
         {result && (
           <div key={JSON.stringify(result.skills_only?.predictions ?? result.title_skills?.predictions)} className="mt-6 space-y-5">
+            <Card className="rise p-5" spotlight={false}>
+              <p className="t-dim text-xs font-semibold uppercase tracking-widest">In plain words</p>
+              <ul className="mt-2 space-y-1.5">
+                {skillsTop && (
+                  <li>
+                    Judging only by the <strong>skills</strong>, the closest role is <Role label={skillsTop} />.
+                  </li>
+                )}
+                {titleTop && (
+                  <li>
+                    Judging by the <strong>title</strong> (with the skills), the closest category is <Role label={titleTop} />.
+                  </li>
+                )}
+              </ul>
+            </Card>
+
             {result.family_agreement === true && (
               <div className="notice rise" style={vars({ "--c": "var(--mint)" })}>
-                <Sparkles size={20} />
+                <Sparkles size={20} className="shrink-0" />
                 <p>
-                  <strong>Both models agree:</strong> this points to the{" "}
-                  <span style={{ color: colorFor(agreeFamily ?? "") }} className="font-semibold">
-                    {agreeFamily}
-                  </span>{" "}
-                  family.
+                  <strong>Both models agree:</strong> this points to the <Role label={skillsTop ?? ""} /> family.
                 </p>
               </div>
             )}
@@ -284,6 +339,12 @@ export default function Predict() {
                 <li key={note}>{note}</li>
               ))}
             </ul>
+
+            <div className="flex justify-center pt-2">
+              <button type="button" className="btn btn-ghost" onClick={startOver}>
+                <RotateCcw size={16} /> Try another job
+              </button>
+            </div>
           </div>
         )}
       </div>

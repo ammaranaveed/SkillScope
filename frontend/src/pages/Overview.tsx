@@ -1,15 +1,23 @@
-import { Activity, ArrowRight, Briefcase, Database, ExternalLink, Layers } from "lucide-react";
+import { Activity, ArrowRight, Briefcase, Cpu, Database, ExternalLink, Layers, Sparkles, TrendingUp } from "lucide-react";
 import { api } from "../api";
 import { BarList, ColumnChart, Donut } from "../components/charts";
+import { Glossary } from "../components/Help";
 import { Card, Chip, ErrorState, Skeleton, StatCard, vars } from "../components/ui";
 import { colorFor, SKILL_PALETTE } from "../lib/families";
 import { fmtInt, fmtPct, monthShort, timeAgo } from "../lib/format";
 import { useApi } from "../lib/hooks";
 
+const GUIDE = [
+  { href: "#/jobs", title: "Explore jobs", text: "Browse live postings. Filter by role, skill or remote work, then open the original ad.", color: "var(--amber)", Icon: Briefcase },
+  { href: "#/skills", title: "Skills", text: "See which skills were asked for in 2023, which come in pairs, and which are rising today.", color: "var(--mint)", Icon: TrendingUp },
+  { href: "#/predict", title: "Role predictor", text: "Type a job title and some skills. Two models suggest the closest roles.", color: "var(--pink)", Icon: Sparkles },
+  { href: "#/lab", title: "Model lab", text: "Check how good the models are, how they were tested, and when data was last synced.", color: "var(--violet)", Icon: Cpu },
+];
+
 function OverviewSkeleton() {
   return (
     <div className="space-y-6">
-      <Skeleton className="h-72" />
+      <Skeleton className="h-64" />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[0, 1, 2, 3].map((n) => (
           <Skeleton key={n} className="h-32" />
@@ -40,30 +48,54 @@ export default function Overview() {
   return (
     <div className="space-y-6">
       {/* Hero */}
-      <Card className="rise p-7 sm:p-10">
-        <div className="mb-5 flex flex-wrap items-center gap-2">
+      <Card className="rise p-7 sm:p-9">
+        <div className="mb-4 flex flex-wrap items-center gap-2">
           <Chip color="var(--mint)">
             <span className="status-dot" style={vars({ "--dot": "var(--mint)" })} />
-            Live snapshot · synced {timeAgo(latestSync)}
+            Live data synced {timeAgo(latestSync)}
           </Chip>
           <Chip color="var(--amber)">{fmtInt(live.total_jobs)} postings tracked</Chip>
+          {live.posted_range && (
+            <Chip color="var(--pink)">
+              Posted {new Date(live.posted_range.from).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} to{" "}
+              {new Date(live.posted_range.to).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
+            </Chip>
+          )}
         </div>
-        <h1 className="font-display text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
-          What does the <span className="gradient-text">data job market</span> ask for right now?
+        <h1 className="font-display text-3xl font-bold leading-tight sm:text-4xl lg:text-[2.6rem]">
+          The data job market, <span className="gradient-text">skill by skill</span>
         </h1>
-        <p className="t-muted mt-5 max-w-2xl text-lg">
-          SkillScope compares 2023 job postings with listings from the last weeks, shows which skills are rising,
+        <p className="t-muted mt-4 max-w-2xl text-base sm:text-lg">
+          SkillScope compares job postings from 2023 with recently posted live listings, shows which skills are rising,
           and suggests which role a set of skills points to.
         </p>
-        <div className="mt-7 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap gap-3">
           <a href="#/predict" className="btn btn-primary">
             Try the role predictor <ArrowRight size={18} />
           </a>
-          <a href="#/jobs" className="btn btn-ghost">
-            Explore live jobs
+          <a href="#/skills" className="btn btn-ghost">
+            See rising skills
           </a>
         </div>
       </Card>
+
+      {/* Where to go */}
+      <section aria-label="Where to go next">
+        <h2 className="font-display mb-3 px-1 text-lg font-semibold">New here? Start with one of these</h2>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {GUIDE.map(({ href, title, text, color, Icon }, index) => (
+            <a key={href} href={href} className="block">
+              <Card lift className="rise h-full p-5" style={vars({ "--i": index + 1 })}>
+                <span className="grid h-10 w-10 place-items-center rounded-xl" style={{ background: `color-mix(in srgb, ${color} 16%, transparent)`, color }}>
+                  <Icon size={20} />
+                </span>
+                <h3 className="font-display mt-3 text-lg font-semibold">{title}</h3>
+                <p className="t-muted mt-1 text-sm">{text}</p>
+              </Card>
+            </a>
+          ))}
+        </div>
+      </section>
 
       {/* KPIs */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -112,7 +144,9 @@ export default function Overview() {
           {hist ? (
             <ColumnChart items={hist.monthly_postings.map((entry) => ({ label: monthShort(entry.month), value: entry.count }))} color="var(--pink)" />
           ) : (
-            <p className="t-muted">Run <code className="rounded bg-white/10 px-1.5 py-0.5">python scripts/build_historical_summary.py</code> to show this chart.</p>
+            <p className="t-muted">
+              Run <code className="rounded bg-white/10 px-1.5 py-0.5">python scripts/build_historical_summary.py</code> to show this chart.
+            </p>
           )}
         </Card>
 
@@ -136,7 +170,9 @@ export default function Overview() {
         </Card>
       </div>
 
-      <div className="space-y-1 px-1 text-sm t-dim">
+      <Glossary />
+
+      <div className="t-dim space-y-1 px-1 text-sm">
         {data.notes.map((note) => (
           <p key={note}>{note}</p>
         ))}
