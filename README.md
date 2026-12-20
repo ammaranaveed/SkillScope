@@ -1,4 +1,5 @@
 # SkillScope: Job Market & Skills Intelligence
+**Live demo:** https://skill-scope-one.vercel.app
 
 SkillScope predicts which data or software role a job posting points to, using an end-to-end
 scikit-learn Pipeline. It also compares 2023 job postings with recently posted live listings to
@@ -90,13 +91,10 @@ Reproduce the models: `scripts/download_data.py`, `prepare_data.py`, `tune.py --
 - GitHub Actions runs the backend tests and the frontend build on every push.
 
 ## Online demo
-The web app is deployed on Vercel and the API on Render's free plan. Things to know:
-- The free API server sleeps after about 15 minutes without traffic and needs about a minute to wake up;
-  the web app retries by itself.
-- The online API reads a **frozen snapshot** of the live jobs (`deploy/skillscope_deploy.db`: Arbeitnow
-  postings without their descriptions, created by `scripts/export_deploy_db.py`). Remotive jobs are not
-  included. To refresh it: sync locally, export again, commit and push.
-- Render and Vercel settings are in `render.yaml` and `requirements-api.txt`.
+Both parts run on Vercel's free plan: the web app as a static site and the API as a Python (FastAPI) function. Things to know:
+- The API is serverless: the first request after a quiet period can take a few seconds while it starts; the web app waits and retries by itself.
+- The online API reads a **frozen snapshot** of the live jobs (`deploy/skillscope_deploy.db`: Arbeitnow postings without their descriptions, created by `scripts/export_deploy_db.py`). Remotive jobs are not included. The deployed files are read-only, so the API works on a temporary copy of that snapshot. To refresh it: sync locally, export again, then run `scripts/publish_vercel_api.py` and deploy again.
+- `scripts/publish_vercel_api.py` prepares the API project (entry file, dependency list, code, models, reports, snapshot); the libraries are listed in `requirements-api.txt`.
 
 ## API
 | Endpoint | Purpose |

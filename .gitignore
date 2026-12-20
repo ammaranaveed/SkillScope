@@ -36,3 +36,6 @@ frontend/dist/
 
 # The small database copy used by the online demo is committed on purpose
 !deploy/skillscope_deploy.db
+
+# Folder prepared for the Hugging Face Space upload
+build/

@@ -42,10 +42,10 @@ def call(method: str, url: str, body: dict | None = None, headers: dict | None =
 def wait_until_awake(base: str, attempts: int = 9) -> bool:
     for attempt in range(1, attempts + 1):
         try:
-            status, _, _ = call("GET", f"{base}/api/health")
-            if status == 200:
+            status, payload, _ = call("GET", f"{base}/api/health")
+            if status == 200 and isinstance(payload, dict):
                 return True
-            print(f"  health answered HTTP {status}, waiting...")
+            print(f"  health answered HTTP {status}, waiting..." + ("  (401 means this address is protected: use the production address)" if status == 401 else ""))
         except (urllib.error.URLError, OSError, TimeoutError) as error:
             print(f"  not reachable yet ({type(error).__name__}), attempt {attempt}/{attempts}")
         time.sleep(10)

@@ -1,4 +1,4 @@
-"""Take the README screenshots automatically with a headless browser.
+r"""Take the README screenshots automatically with a headless browser.
 
 1. Start the app in another window:   .\scripts\dev.ps1
 2. Run from the project root:         python scripts/take_screenshots.py

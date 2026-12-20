@@ -46,7 +46,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     }
     throw new ApiError(message, response.status);
   }
-  return (await response.json()) as T;
+  try {
+    return (await response.json()) as T;
+  } catch {
+    throw new ApiError("The server did not answer with data yet (it may still be waking up).", 0);
+  }
 }
 
 function toQuery(query: JobQuery): string {
