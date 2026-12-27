@@ -9,6 +9,7 @@ from skillscope.etl.loader import EXPECTED_COLUMNS, load_raw_jobs
 
 def test_sample_loads_with_expected_columns():
     df = load_raw_jobs(SAMPLE_CSV)
+    # Verify the committed sample size and required dataset columns.
     assert len(df) == 2000
     for column in EXPECTED_COLUMNS:
         assert column in df.columns
