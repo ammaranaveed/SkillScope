@@ -1,4 +1,8 @@
-"""Helpers for the 'job_skills' column and for skill-name normalisation."""
+"""Helpers for the 'job_skills' column and for skill-name normalisation.
+
+Parsing handles lowercase conversion and duplicate removal.
+Canonicalisation handles known alternative skill spellings.
+"""
 
 from __future__ import annotations
 
@@ -58,7 +62,7 @@ def parse_skill_list(value: Any) -> list[str]:
         if not isinstance(item, str):
             continue
         skill = item.strip().lower()
-        if skill and skill not in seen:  # drop duplicates, keep original order
+        if skill and skill not in seen:
             seen.add(skill)
             skills.append(skill)
     return skills
