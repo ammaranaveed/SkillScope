@@ -30,11 +30,17 @@ EXPECTED_COLUMNS = [
 
 
 def load_raw_jobs(path: Path = RAW_CSV, nrows: int | None = None) -> pd.DataFrame:
-    """Read the raw CSV, check its columns and parse the posting date.
+        """Read the raw CSV, check its columns and parse the posting date.
 
     Args:
         path: CSV file to read (defaults to the full dataset).
         nrows: read only the first N rows (handy for quick experiments).
+
+    Raises:
+        FileNotFoundError: If the dataset file does not exist.
+        ValueError: If required dataset columns are missing.
+
+    Invalid posting dates are converted to NaT for subsequent cleaning.
     """
     if not path.exists():
         raise FileNotFoundError(
