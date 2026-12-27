@@ -19,9 +19,10 @@ def test_missing_values_give_empty_list():
 
 
 def test_malformed_text_does_not_crash():
+    # Invalid Python literals should return an empty list
+    # rather than interrupting the data cleaning process.
     assert parse_skill_list("not a list") == []
     assert parse_skill_list("['unclosed") == []
-
 
 def test_non_list_value_gives_empty_list():
     assert parse_skill_list("123") == []
