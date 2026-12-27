@@ -27,10 +27,10 @@ def _compile(words: list[str], flags: int = 0) -> re.Pattern[str] | None:
         return None
     alternatives = "|".join(re.escape(word) for word in words)
     return re.compile(f"{_LEFT}({alternatives}){_RIGHT}", flags)
-    
-   class SkillExtractor:
-    """Finds the skills from a given vocabulary inside a text."""
 
+
+class SkillExtractor:
+    """Finds the skills from a given vocabulary inside a text."""
 
     def __init__(self, vocabulary: Iterable[str]) -> None:
         vocab = {skill.strip().lower() for skill in vocabulary if skill and skill.strip()}
