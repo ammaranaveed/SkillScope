@@ -37,6 +37,7 @@ def test_top_skills_pairs_and_aliases():
     counts = {s["skill"]: s["count"] for s in summary["top_skills"]}
     assert counts == {"sql": 2, "python": 2, "power bi": 1, "spark": 1}  # 'powerbi' became 'power bi'
     sql = next(s for s in summary["top_skills"] if s["skill"] == "sql")
+    # Share is based on postings with skills.
     assert sql["share"] == pytest.approx(2 / 3, abs=1e-3)
     pairs = {tuple(p["pair"]): p["count"] for p in summary["top_pairs"]}
     assert pairs[("python", "sql")] == 1
