@@ -1,5 +1,8 @@
-"""Small database maintenance helpers."""
+"""Database maintenance helpers for stored job skills.
 
+Supports batch updates of skill text and skill counts
+for existing job records without inserting new listings.
+"""
 from __future__ import annotations
 
 import sqlite3
