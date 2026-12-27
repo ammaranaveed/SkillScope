@@ -1,6 +1,11 @@
 """Clean the raw dataset, save it, and preview the train/test split.
 
 Run from the project root:  python scripts/prepare_data.py
+
+The complete cleaned dataset is saved before filtering for modelling.
+Only postings with available skills are used for the time-based
+train/test split preview. Class distributions are printed to help
+identify differences between training and testing data.
 """
 
 from __future__ import annotations
