@@ -1,4 +1,9 @@
-"""Tests for the cleaning step (small hand-made tables, no big files)."""
+"""Tests for the cleaning step using small synthetic datasets.
+
+Covers skill normalisation, missing skills, duplicate detection,
+missing labels, output columns and CSV round-trip consistency.
+No full historical dataset is required.
+"""
 
 import pandas as pd
 
