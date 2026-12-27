@@ -1,6 +1,10 @@
 """Create EDA figures from the cleaned dataset.
 
 Run from the project root:  python scripts/make_eda_plots.py
+
+Generates three PNG figures: job category distribution,
+top 20 skills, and a skill-demand heatmap by job category.
+All figures are saved at 150 DPI without opening plot windows.
 """
 
 from __future__ import annotations
