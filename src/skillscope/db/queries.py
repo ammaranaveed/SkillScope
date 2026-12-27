@@ -1,4 +1,9 @@
-"""Read-only SQL queries used by the API (the data layer: no business logic here)."""
+"""Read-only SQL queries used by the API (the data layer: no business logic here).
+
+Supports filtered job retrieval, analytics data, source statistics
+and synchronization history. Filter values are passed through
+parameterized SQL queries, and job searches omit full descriptions.
+"""
 
 from __future__ import annotations
 
