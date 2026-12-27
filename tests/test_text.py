@@ -4,6 +4,7 @@ from skillscope.etl.text import html_to_text
 
 
 def test_escaped_html_from_arbeitnow_becomes_plain_text():
+    # Cover escaped HTML tags and double-encoded entities.
     raw = "&lt;p&gt;Python &amp;amp; SQL&lt;/p&gt;&lt;ul&gt;&lt;li&gt;AWS&lt;/li&gt;&lt;/ul&gt;"
     assert html_to_text(raw) == "Python & SQL AWS"
 
