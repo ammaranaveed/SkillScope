@@ -27,18 +27,11 @@ def _compile(words: list[str], flags: int = 0) -> re.Pattern[str] | None:
         return None
     alternatives = "|".join(re.escape(word) for word in words)
     return re.compile(f"{_LEFT}({alternatives}){_RIGHT}", flags)
+    
+   class SkillExtractor:
+    """Finds the skills from a given vocabulary inside a text."""
 
 
-class SkillExtractor:
-    """Finds the skills from a given vocabulary inside a text.
-
-    Uses regular expressions to match known skills while reducing
-    false positives through boundary and capitalization rules.
-    Recognized aliases are mapped to canonical skill names.
-
-    Extraction is vocabulary-based and does not infer skills
-    that are not explicitly matched in the input text.
-    """
     def __init__(self, vocabulary: Iterable[str]) -> None:
         vocab = {skill.strip().lower() for skill in vocabulary if skill and skill.strip()}
         # An alias spelling ("powerbi") is searched for and reported as its main spelling
