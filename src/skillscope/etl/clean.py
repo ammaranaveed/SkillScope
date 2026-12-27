@@ -35,6 +35,10 @@ def clean_jobs(df: pd.DataFrame) -> pd.DataFrame:
 
     Steps: keep useful columns, drop rows without label/title/date, remove
     duplicate postings, normalise skills into one text column, add helper columns.
+
+    The input must contain all KEEP_COLUMNS, and job_posted_date must
+    be datetime-like for monthly feature extraction.
+    The original input DataFrame is not modified.
     """
     out = df[KEEP_COLUMNS].copy()
 
