@@ -1,4 +1,12 @@
-"""Aggregate numbers about the historical dataset for the dashboard (no row-level data)."""
+"""Aggregate numbers about the historical dataset for the dashboard.
+
+Only aggregate statistics are returned, not individual job records.
+Overall skill and skill-pair shares use postings with available skills
+as the denominator. Family and monthly skill shares use the corresponding
+family or monthly subset of those postings.
+Skill shares may sum to more than 100 percent because a posting
+can contain multiple skills.
+"""
 
 from __future__ import annotations
 
