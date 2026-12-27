@@ -1,4 +1,8 @@
-"""GET /api/analytics/overview, /skills and /trends"""
+"""GET /api/analytics/overview, /skills and /trends.
+
+Defines read-only analytics endpoints and delegates
+data processing to the analytics service layer.
+"""
 
 from fastapi import APIRouter
 
