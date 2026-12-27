@@ -1,4 +1,10 @@
-"""Dashboard numbers: the live snapshot (SQLite) and the 2023 history (saved summary)."""
+"""Dashboard numbers: the live snapshot (SQLite) and the 2023 history (saved summary).
+
+Live statistics are calculated from stored job listings.
+Historical statistics are loaded from the generated JSON report.
+Live skill shares use jobs with available skills as their denominator.
+Historical trends cover 2023 only, not the live snapshot.
+"""
 
 from __future__ import annotations
 
