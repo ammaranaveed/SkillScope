@@ -1,8 +1,12 @@
 """Download the historical dataset from Hugging Face and create a small sample.
 
 Run from the project root:  python scripts/download_data.py
-"""
 
+An existing raw CSV is reused to avoid unnecessary downloads.
+The default sample contains 2000 randomly selected rows.
+A fixed random state ensures reproducible sample selection
+when the same source dataset is used.
+"""
 from __future__ import annotations
 
 import shutil
