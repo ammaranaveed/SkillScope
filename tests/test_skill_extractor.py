@@ -34,9 +34,9 @@ def test_r_and_d_and_everyday_words_are_not_skills(extractor):
 
 
 def test_capitalised_only_skills(extractor):
+    # Distinguish skill names from ordinary words using capitalisation.
     text = "You will excel in this role. Excel and Spark are a plus; spark ideas."
     assert extractor.extract(text) == ["excel", "spark"]
-
 
 def test_symbols_in_skill_names(extractor):
     assert extractor.extract("C++ and Node.js on AWS") == ["c++", "node.js", "aws"]
