@@ -20,9 +20,10 @@ def test_alias_spellings_become_one_skill_in_the_extractor():
 
 
 def test_alias_is_found_even_if_only_the_main_spelling_is_known():
+    # Alias recognition must work even when the vocabulary
+    # contains only the canonical skill spelling.
     extractor = SkillExtractor({"power bi", "sql"})
     assert extractor.extract("We use PowerBI daily") == ["power bi"]
-
 
 def test_typed_input_uses_the_main_spelling():
     assert normalize_skills("PowerBI, power bi, SQL") == "power bi|sql"
