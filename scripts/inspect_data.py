@@ -1,8 +1,12 @@
 """Inspect the raw dataset and save a text report.
 
 Run from the project root:  python scripts/inspect_data.py
-"""
 
+The report covers missing values, class imbalance, posting dates,
+skill coverage, duplicates and potential target leakage.
+Results are printed to the console and saved to data_inspection.txt.
+The raw dataset is not modified.
+"""
 from __future__ import annotations
 
 import sys
