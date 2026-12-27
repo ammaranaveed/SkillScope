@@ -41,6 +41,7 @@ def test_the_same_job_is_not_stored_twice(tmp_path):
 
 
 def test_same_id_from_different_sources_is_kept(tmp_path):
+    # Job identity depends on both source and source job ID.
     with connect(tmp_path / "t.db") as conn:
         save_jobs(conn, [_job("a", "arbeitnow"), _job("a", "remotive")], T1)
         assert count_jobs(conn) == 2
