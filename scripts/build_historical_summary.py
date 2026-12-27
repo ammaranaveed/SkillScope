@@ -3,6 +3,9 @@
 Run from the project root:  python scripts/build_historical_summary.py
 (needs data/processed/jobs_clean.csv from scripts/prepare_data.py)
 Only aggregate numbers are saved, so the file is small and safe to commit.
+
+The report includes a UTC generation timestamp.
+Running the script again overwrites the previous summary file.
 """
 
 from __future__ import annotations
