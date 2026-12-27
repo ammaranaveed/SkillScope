@@ -1,4 +1,8 @@
-"""Turn the HTML found in job descriptions into plain text."""
+"""Turn the HTML found in job descriptions into plain text.
+
+Designed for text extraction and whitespace normalisation,
+not for sanitising HTML for safe browser rendering.
+"""
 
 from __future__ import annotations
 
