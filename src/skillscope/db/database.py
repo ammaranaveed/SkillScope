@@ -1,4 +1,10 @@
-"""SQLite storage for live job listings and the history of data syncs."""
+"""SQLite storage for live job listings and the history of data syncs.
+
+The jobs table stores listings identified by source and source_job_id.
+The sync_runs table records synchronization status and processing counts.
+Previously known listings retain their stored data while their
+last_seen_at timestamp is refreshed.
+"""
 
 from __future__ import annotations
 
